@@ -1,11 +1,12 @@
 from flask import Flask, jsonify, request, redirect, render_template
 
 app = Flask(__name__)
+#Debemos cambiar app = flash por= (app = Flask(__name__, template_folder="frontend/templates", static_folder="frontend/static"))
 
 pizzas = [
-    {"nombre": "Muzzarella", "descripcion": "Muzzarella y tomate", "precio": 0, "imagen": "muzzarella.png"},
-    {"nombre": "Fugazzeta", "descripcion": "Cebolla y muzzarella", "precio": 0, "imagen": "fugazzeta.png"},
-    {"nombre": "Margherita", "descripcion": "Tomate, mozzarella y albahaca", "precio": 0, "imagen": "margherita.png"},
+    {"nombre": "Muzzarella", "descripcion": "Muzzarella y tomate", "precio": 0, "imagen": "muzzarella.png", "categoria": "clasicas"},
+    {"nombre": "Fugazzeta", "descripcion": "Cebolla y muzzarella", "precio": 0, "imagen": "fugazzeta.png", "categoria": "clasicas"},
+    {"nombre": "Margherita", "descripcion": "Tomate, mozzarella y albahaca", "precio": 0, "imagen": "margherita.png", "categoria": "clasicas"},
 ]
 
 @app.route("/")
