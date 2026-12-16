@@ -1,6 +1,6 @@
 from flask import Flask, jsonify, request, redirect, render_template
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder="frontend/templates", static_folder="frontend/static")
 
 pizzas = [
     {"nombre": "Muzzarella", "descripcion": "Muzzarella y tomate", "precio": 0, "imagen": "muzzarella.png"},
