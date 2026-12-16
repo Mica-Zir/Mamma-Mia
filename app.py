@@ -1,4 +1,4 @@
-from flask import Flask, jsonify
+from flask import Flask, jsonify, request, redirect
 
 app = Flask(__name__)
 
@@ -15,3 +15,17 @@ def inicio():
 @app.route("/pizzas")
 def ver_pizzas():
     return jsonify(pizzas)
+
+@app.route("/pedido", methods=["POST"])
+def pedido():
+    nombre = request.form.get("nombre")
+    telefono = request.form.get("telefono")
+    direccion = request.form.get("direccion")
+    pizza = request.form.get("pizza")
+    tamano = request.form.get("tamano")
+    print("PEDIDO NUEVO:", nombre, telefono, direccion, pizza, tamano)
+    return redirect("/gracias")
+
+@app.route("/gracias")
+def gracias():
+    return "¡Gracias por tu pedido!"
