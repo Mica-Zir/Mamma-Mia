@@ -3,14 +3,14 @@ from flask import Flask, jsonify, request, redirect, render_template
 app = Flask(__name__, template_folder="frontend/templates", static_folder="frontend/static")
 
 pizzas = [
-    {"nombre": "Muzzarella", "descripcion": "Muzzarella y tomate", "precio": 0, "imagen": "muzzarella.png"},
-    {"nombre": "Fugazzeta", "descripcion": "Cebolla y muzzarella", "precio": 0, "imagen": "fugazzeta.png"},
-    {"nombre": "Margherita", "descripcion": "Tomate, mozzarella y albahaca", "precio": 0, "imagen": "margherita.png"},
+    {"nombre": "Muzzarella", "descripcion": "Muzzarella y tomate", "precio": 0, "imagen": "muzzarella.png", "categoria": "clasicas"},
+    {"nombre": "Fugazzeta", "descripcion": "Cebolla y muzzarella", "precio": 0, "imagen": "fugazzeta.png", "categoria": "especiales"},
+    {"nombre": "Margherita", "descripcion": "Tomate, mozzarella y albahaca", "precio": 0, "imagen": "margherita.png", "categoria": "clasicas"},
 ]
 
 @app.route("/")
 def inicio():
-    return "Hola Mamma Mia"
+    return render_template("index.html", pizzas=pizzas)
 
 @app.route("/pizzas")
 def ver_pizzas():

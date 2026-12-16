@@ -28,6 +28,10 @@
         <img class="horno" src="../static/img/horno.png" width="1024" height="1024" alt="Horno a leña">
         <img class="pizza-cruda" src="../static/img/pizza-cruda.png" width="1024" height="1024" alt="Pizza cruda">
         <img class="pizza-lista" src="../static/img/pizza-lista.png" width="1024" height="1024" alt="Pizza dorada">
+        <div class="final">
+          <h2 class="final-titulo">¡Mamma mia!</h2>
+          <a class="btn" href="#carta">Ver la carta</a>
+        </div>
       </div>
     </section>
 
@@ -38,34 +42,36 @@
 
         <div class="panel panel-claro">
           <h3 class="pildora">Clásicas</h3>
-          <ul class="lista">
-            <li>
-              <div class="fila"><span>Muzzarella</span><span class="puntos"></span><span>$0</span></div>
-              <p class="desc">Muzzarella y tomate</p>
-            </li>
-            <li>
-              <div class="fila"><span>Napolitana</span><span class="puntos"></span><span>$0</span></div>
-              <p class="desc">Muzzarella, tomate y ajo</p>
-            </li>
-          </ul>
+          <div class="lista">
+{% for pizza in pizzas if pizza.categoria == "clasicas" %}
+  <div class="fila">
+    <span class="nombre">{{ pizza.nombre }}</span>
+    <span class="puntos"></span>
+    <span class="precio">${{ pizza.precio }}</span>
+    <p class="desc">{{ pizza.descripcion }}</p>
+  </div>
+{% endfor %}
+          </div>
         </div>
 
         <div class="panel panel-brasa">
           <h3 class="pildora">Especiales</h3>
-          <ul class="lista">
-            <li>
-              <div class="fila"><span>Cuatro quesos</span><span class="puntos"></span><span>$0</span></div>
-              <p class="desc">Muzzarella, provolone, roquefort y parmesano</p>
-            </li>
-            <li>
-              <div class="fila"><span>Roquefort</span><span class="puntos"></span><span>$0</span></div>
-              <p class="desc">Muzzarella y roquefort</p>
-            </li>
-          </ul>
+          <div class="lista">
+{% for pizza in pizzas if pizza.categoria == "especiales" %}
+  <div class="fila">
+    <span class="nombre">{{ pizza.nombre }}</span>
+    <span class="puntos"></span>
+    <span class="precio">${{ pizza.precio }}</span>
+    <p class="desc">{{ pizza.descripcion }}</p>
+  </div>
+{% endfor %}
+          </div>
         </div>
 
       </div>
     </section>
+
+    <div class="linea-cuadrille"></div>
 
     <section id="pedido" class="pedido">
       <h2>Hacé tu pedido</h2>
