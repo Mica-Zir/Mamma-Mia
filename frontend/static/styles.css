@@ -1,0 +1,51 @@
+:root {
+  --brasa: #D9531E;
+  --brasa-oscura: #B8441A;
+  --brasa-hover: #9C3914;
+  --carbon: #1E1A17;
+  --ceniza: #5C534C;
+  --crema: #F7EBD9;
+  --harina: #FFFAF2;
+  --masa: #E8D3B4;
+  --queso: #F2B33D;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Nunito", sans-serif;
+  background: var(--crema);
+  color: var(--carbon);
+}
+
+h1, h2, .logo {
+  font-family: "Shrikhand", cursive;
+  color: var(--brasa);
+}
+
+.barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background: var(--carbon);
+}
+
+.barra .logo {
+  font-size: 1.8rem;
+}
+
+.barra a {
+  color: var(--crema);
+  text-decoration: none;
+  font-weight: 700;
+  margin-left: 16px;
+}
+
+.barra a:hover {
+  color: var(--queso);
+}
