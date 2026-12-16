@@ -68,6 +68,34 @@
           </div>
         </div>
 
+        <div class="panel panel-claro">
+          <h3 class="pildora">De la casa</h3>
+          <div class="lista">
+{% for pizza in pizzas if pizza.categoria == "casa" %}
+  <div class="fila">
+    <span class="nombre">{{ pizza.nombre }}</span>
+    <span class="puntos"></span>
+    <span class="precio">${{ pizza.precio }}</span>
+    <p class="desc">{{ pizza.descripcion }}</p>
+  </div>
+{% endfor %}
+          </div>
+        </div>
+
+        <div class="panel panel-brasa">
+          <h3 class="pildora">Para acompañar</h3>
+          <div class="lista">
+{% for pizza in pizzas if pizza.categoria == "acompanar" %}
+  <div class="fila">
+    <span class="nombre">{{ pizza.nombre }}</span>
+    <span class="puntos"></span>
+    <span class="precio">${{ pizza.precio }}</span>
+    <p class="desc">{{ pizza.descripcion }}</p>
+  </div>
+{% endfor %}
+          </div>
+        </div>
+
       </div>
     </section>
 
