@@ -1,7 +1,6 @@
 from flask import Flask, jsonify, request, redirect, render_template
 
-app = Flask(__name__)
-#Debemos cambiar app = flash por= (app = Flask(__name__, template_folder="frontend/templates", static_folder="frontend/static"))
+app = Flask(__name__, template_folder="frontend/templates", static_folder="frontend/static")
 
 pizzas = [
     {"nombre": "Muzzarella", "descripcion": "Muzzarella y tomate", "precio": 0, "imagen": "muzzarella.png", "categoria": "clasicas"},
@@ -11,7 +10,7 @@ pizzas = [
 
 @app.route("/")
 def inicio():
-    return "Hola Mamma Mia"
+    return render_template("index.html", pizzas=pizzas)
 
 @app.route("/pizzas")
 def ver_pizzas():
@@ -29,4 +28,4 @@ def pedido():
 
 @app.route("/gracias")
 def gracias():
-    return "¡Gracias por tu pedido!"
+    return "¡Gracias por tu pedido!"    

@@ -1,0 +1,289 @@
+:root {
+  --brasa: #D9531E;
+  --brasa-oscura: #B8441A;
+  --brasa-hover: #9C3914;
+  --carbon: #1E1A17;
+  --ceniza: #5C534C;
+  --crema: #F7EBD9;
+  --harina: #FFFAF2;
+  --masa: #E8D3B4;
+  --queso: #F2B33D;
+  --alto-barra: 64px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Nunito", sans-serif;
+  background: var(--crema);
+  color: var(--carbon);
+}
+
+h1, h2, .logo {
+  font-family: "Shrikhand", cursive;
+  color: var(--brasa);
+}
+
+.barra {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: var(--alto-barra);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 32px;
+  background: var(--carbon);
+}
+
+.barra .logo {
+  font-size: 1.8rem;
+  text-decoration: none;
+}
+
+.barra nav {
+  display: flex;
+  gap: 32px;
+}
+
+.barra nav a {
+  color: var(--crema);
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.barra nav a:hover {
+  color: var(--queso);
+}
+
+.boton-mamma {
+  background: var(--brasa-oscura);
+  color: #fff;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.boton-mamma:hover {
+  background: var(--brasa-hover);
+}
+
+/* ---------- ESCENA DEL HORNO ---------- */
+
+.escena {
+  height: 400vh;
+  position: relative;
+  view-timeline: --escena block;
+}
+
+.escenario {
+  position: sticky;
+  top: var(--alto-barra);
+  height: calc(100vh - var(--alto-barra));
+  overflow: hidden;
+  background: radial-gradient(circle at 75% 60%, var(--harina), var(--crema) 60%);
+}
+
+.escenario::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 8vh;
+  background: conic-gradient(var(--brasa-oscura) 25%, var(--harina) 0 50%, var(--brasa-oscura) 0 75%, var(--harina) 0) 0 0 / 40px 40px;
+}
+
+.escenario img,
+.globito {
+  position: absolute;
+}
+
+.mamma {
+  left: 5%;
+  bottom: 0;
+  height: 70vh;
+  width: auto;
+}
+
+.globito {
+  left: 26%;
+  top: 22%;
+  background: var(--harina);
+  border: 3px solid var(--masa);
+  border-radius: 24px;
+  padding: 14px 24px;
+  font-size: 1.4rem;
+  font-weight: 800;
+  z-index: 3;
+  animation: globito-sale linear both;
+  animation-timeline: --escena;
+  animation-range: cover 20% cover 32%;
+}
+
+.globito::after {
+  content: "";
+  position: absolute;
+  left: 28px;
+  bottom: -14px;
+  border-style: solid;
+  border-width: 14px 12px 0 12px;
+  border-color: var(--masa) transparent transparent transparent;
+}
+
+.horno {
+  right: 5%;
+  bottom: 0;
+  height: 60vh;
+  width: auto;
+  z-index: 1;
+  animation: fuego linear both;
+  animation-timeline: --escena;
+  animation-range: cover 45% cover 60%;
+}
+
+.pizza-cruda {
+  left: 12%;
+  bottom: 45%;
+  width: 14vw;
+  height: auto;
+  z-index: 2;
+  animation: pizza-entra linear both;
+  animation-timeline: --escena;
+  animation-range: cover 30% cover 55%;
+}
+
+.pizza-lista {
+  left: 41%;
+  bottom: 40%;
+  width: 18vw;
+  height: auto;
+  z-index: 2;
+  animation: pizza-sale linear both;
+  animation-timeline: --escena;
+  animation-range: cover 62% cover 80%;
+}
+
+@keyframes globito-sale {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(-20px); }
+}
+
+@keyframes pizza-entra {
+  from { transform: translate(0, 0) scale(1); opacity: 1; }
+  85%  { opacity: 1; }
+  to   { transform: translate(50vw, 10vh) scale(0.6); opacity: 0; }
+}
+
+@keyframes fuego {
+  from { filter: drop-shadow(0 0 0 rgba(242, 179, 61, 0)); }
+  to   { filter: drop-shadow(0 0 16px rgba(242, 179, 61, 0.6)); }
+}
+
+@keyframes pizza-sale {
+  from { opacity: 0; transform: translate(19vw, 8vh) scale(0.5); }
+  to   { opacity: 1; transform: translate(0, 0) scale(1); }
+}
+/* ---------- CARTA ---------- */
+
+.carta {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 64px 24px;
+}
+
+.carta-titulo {
+  text-align: center;
+  font-size: clamp(3rem, 8vw, 6rem);
+  margin-bottom: 40px;
+}
+
+.carta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.panel {
+  border-radius: 24px;
+  padding: 32px;
+}
+
+.panel-claro {
+  background: var(--harina);
+  border: 2px solid var(--masa);
+}
+
+.panel-brasa {
+  background: var(--brasa-oscura);
+  color: var(--harina);
+}
+
+.pildora {
+  display: inline-block;
+  font-family: "Shrikhand", cursive;
+  font-weight: 400;
+  font-size: 1.1rem;
+  background: var(--brasa-oscura);
+  color: #fff;
+  padding: 8px 28px;
+  border-radius: 999px;
+  margin-bottom: 20px;
+}
+
+.panel-brasa .pildora {
+  background: var(--harina);
+  color: var(--brasa-oscura);
+}
+
+.lista {
+  list-style: none;
+}
+
+.lista li {
+  margin-bottom: 18px;
+}
+
+.fila {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+}
+
+.puntos {
+  flex: 1;
+  border-bottom: 2px dotted currentColor;
+  opacity: 0.5;
+}
+
+.desc {
+  font-size: 0.9rem;
+  color: var(--ceniza);
+}
+
+.panel-brasa .desc {
+  color: var(--crema);
+}
+
+@media (max-width: 700px) {
+  .carta-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pedido,
+.pie {
+  text-align: center;
+  padding: 48px 24px;
+}

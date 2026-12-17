@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mamma Mia Pizza</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Shrikhand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../static/styles.css">
+</head>
+<body>
+
+ <header class="barra">
+  <a class="logo" href="#">Mamma Mia</a>
+  <nav>
+    <a href="#carta">Menú</a>
+    <a href="#sucursales">Sucursales</a>
+  </nav>
+  <a class="boton-mamma" href="#pedido">Hablale a Mamma!</a>
+ </header>
+
+  <main>
+    <section class="escena">
+      <div class="escenario">
+        <p class="globito">Mangia, che ti fa bene!</p>
+        <img class="mamma" src="../static/img/mamma.png" width="1024" height="1024" alt="Mamma con la pizza en la pala">
+        <img class="horno" src="../static/img/horno.png" width="1024" height="1024" alt="Horno a leña">
+        <img class="pizza-cruda" src="../static/img/pizza-cruda.png" width="1024" height="1024" alt="Pizza cruda">
+        <img class="pizza-lista" src="../static/img/pizza-lista.png" width="1024" height="1024" alt="Pizza dorada">
+      </div>
+    </section>
+
+    <section id="carta" class="carta">
+      <h2 class="carta-titulo">La carta</h2>
+
+      <div class="carta-grid">
+
+        <div class="panel panel-claro">
+          <h3 class="pildora">Clásicas</h3>
+          <ul class="lista">
+            <li>
+              <div class="fila"><span>Muzzarella</span><span class="puntos"></span><span>$0</span></div>
+              <p class="desc">Muzzarella y tomate</p>
+            </li>
+            <li>
+              <div class="fila"><span>Napolitana</span><span class="puntos"></span><span>$0</span></div>
+              <p class="desc">Muzzarella, tomate y ajo</p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="panel panel-brasa">
+          <h3 class="pildora">Especiales</h3>
+          <ul class="lista">
+            <li>
+              <div class="fila"><span>Cuatro quesos</span><span class="puntos"></span><span>$0</span></div>
+              <p class="desc">Muzzarella, provolone, roquefort y parmesano</p>
+            </li>
+            <li>
+              <div class="fila"><span>Roquefort</span><span class="puntos"></span><span>$0</span></div>
+              <p class="desc">Muzzarella y roquefort</p>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="pedido" class="pedido">
+      <h2>Hacé tu pedido</h2>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>Mamma Mia Pizza</p>
+  </footer>
+
+</body>
+</html>
