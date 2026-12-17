@@ -4,10 +4,10 @@ app = Flask(__name__, template_folder="frontend/templates", static_folder="front
 
 pizzas = [
     {"nombre": "Muzzarella", "descripcion": "Muzzarella y tomate", "precio": 0, "imagen": "muzzarella.png", "categoria": "clasicas"},
-    {"nombre": "Fugazzeta", "descripcion": "Cebolla y muzzarella", "precio": 0, "imagen": "fugazzeta.png", "categoria": "especiales"},
+    {"nombre": "Fugazzeta", "descripcion": "Cebolla y muzzarella", "precio": 0, "imagen": "fugazzeta.png", "categoria": "clasicas"},
     {"nombre": "Margherita", "descripcion": "Tomate, mozzarella y albahaca", "precio": 0, "imagen": "margherita.png", "categoria": "clasicas"},
 ]
-
+    
 @app.route("/")
 def inicio():
     return render_template("index.html", pizzas=pizzas)
@@ -28,4 +28,4 @@ def pedido():
 
 @app.route("/gracias")
 def gracias():
-    return "¡Gracias por tu pedido!"
+    return "¡Gracias por tu pedido!"    
