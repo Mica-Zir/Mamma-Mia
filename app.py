@@ -7,7 +7,7 @@ pizzas = [
     {"nombre": "Fugazzeta", "descripcion": "Cebolla y muzzarella", "precio": 0, "imagen": "fugazzeta.png", "categoria": "clasicas"},
     {"nombre": "Margherita", "descripcion": "Tomate, mozzarella y albahaca", "precio": 0, "imagen": "margherita.png", "categoria": "clasicas"},
 ]
-
+    
 @app.route("/")
 def inicio():
     return render_template("index.html", pizzas=pizzas)
