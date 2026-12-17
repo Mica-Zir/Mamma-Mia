@@ -3,12 +3,12 @@ from flask import Flask, jsonify, request, redirect, render_template
 app = Flask(__name__, template_folder="frontend/templates", static_folder="frontend/static")
 
 pizzas = [
-    {"nombre": "Muzzarella", "descripcion": "Muzzarella y tomate", "precio": 20.000, "imagen": "muzzarella.png", "categoria": "clasicas"},
-    {"nombre": "Fugazzeta", "descripcion": "Cebolla y muzzarella", "precio": 22.500, "imagen": "fugazzeta.png", "categoria": "clasicas"},
-    {"nombre": "Margherita", "descripcion": "Tomate, mozzarella y albahaca", "precio": 26.700, "imagen": "margherita.png", "categoria": "clasicas"},
-    {"nombre": "Cuatro quesos", "descripcion": "Muzzarella, provolone, roquefort y parmesano", "precio": 30.000, "imagen": "cuatro-quesos.png", "categoria": "especiales"},
-    {"nombre": "Roquefort", "descripcion": "Muzzarella y roquefort", "precio": 32.500, "imagen": "roquefort.png", "categoria": "especiales"},
-    {"nombre": "Rúcula y crudo", "descripcion": "Muzzarella, rúcula, jamón crudo y parmesano", "precio": 35.000, "imagen": "rucula-y-crudo.png", "categoria": "especiales"},
+    {"nombre": "Muzzarella", "descripcion": "Muzzarella y tomate", "precio": 20000, "imagen": "muzzarella.png", "categoria": "clasicas"},
+    {"nombre": "Fugazzeta", "descripcion": "Cebolla y muzzarella", "precio": 22500, "imagen": "fugazzeta.png", "categoria": "clasicas"},
+    {"nombre": "Margherita", "descripcion": "Tomate, mozzarella y albahaca", "precio": 26700, "imagen": "margherita.png", "categoria": "clasicas"},
+    {"nombre": "Cuatro quesos", "descripcion": "Muzzarella, provolone, roquefort y parmesano", "precio": 30000, "imagen": "cuatro-quesos.png", "categoria": "especiales"},
+    {"nombre": "Roquefort", "descripcion": "Muzzarella y roquefort", "precio": 32500, "imagen": "roquefort.png", "categoria": "especiales"},
+    {"nombre": "Rúcula y crudo", "descripcion": "Muzzarella, rúcula, jamón crudo y parmesano", "precio": 35000, "imagen": "rucula-y-crudo.png", "categoria": "especiales"},
 ]
     
 @app.route("/")
