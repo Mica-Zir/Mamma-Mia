@@ -451,3 +451,55 @@ h1, h2, .logo {
   height: var(--cuadro);
   background: var(--cuadrille) 0 0 / var(--cuadro) var(--cuadro) round;
 }
+
+/* ---------- CARTA: 3 columnas y más aire ---------- */
+
+/* La carta un poquito más ancha para que entren 3 columnas */
+.carta {
+  max-width: 1280px;
+}
+
+/* Columnas automáticas: 3 en pantalla grande, 2 o 1 si no entran.
+   Cada columna mide al menos 300px. */
+.carta .carta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 28px;
+}
+
+/* Más espacio adentro de cada panel */
+.carta .panel {
+  padding: 36px 32px;
+}
+
+.carta .pildora {
+  margin-bottom: 28px;
+}
+
+/* Cada fila: nombre ........ precio  y la descripción DEBAJO */
+.carta .lista .fila {
+  display: flex;
+  flex-wrap: wrap;           /* deja que la descripción baje a otra línea */
+  align-items: baseline;
+  gap: 0 10px;
+  margin-bottom: 26px;       /* espacio entre una pizza y la siguiente */
+}
+
+/* Los puntitos ocupan todo el espacio libre entre nombre y precio */
+.carta .lista .puntos {
+  flex: 1;
+  min-width: 20px;
+  border-bottom: 2px dotted currentColor;
+  opacity: 0.4;
+}
+
+/* La descripción ocupa toda la línea de abajo y es más suave */
+.carta .lista .desc {
+  flex-basis: 100%;
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: none;      /* no más todo en mayúsculas */
+  line-height: 1.4;
+  opacity: 0.85;
+}
