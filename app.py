@@ -1,4 +1,6 @@
-from flask import Flask, jsonify, request, redirect, render_template
+from datetime import datetime
+from flask import Flask, jsonify, request, redirect, render_template, url_for
+from markupsafe import escape
 
 app = Flask(__name__, template_folder="frontend/templates", static_folder="frontend/static")
 
@@ -31,6 +33,8 @@ pizzas = [
     {"nombre": "Fugazza rellena", "descripcion": "Fugazza rellena de muzzarella, cebolla y parmesano", "precio": 38000, "imagen": "fugazza-rellena.png", "categoria": "casa"},
     {"nombre": "Braseada", "descripcion": "Muzzarella, carne braseada y morrón asado", "precio": 34000, "imagen": "braseada.png", "categoria": "casa"},
 ]
+
+TAMANOS = ["grande", "chica", "porcion"]
     
 @app.route("/")
 def inicio():
@@ -42,14 +46,37 @@ def ver_pizzas():
 
 @app.route("/pedido", methods=["POST"])
 def pedido():
-    nombre = request.form.get("nombre")
-    telefono = request.form.get("telefono")
-    direccion = request.form.get("direccion")
-    pizza = request.form.get("pizza")
-    tamano = request.form.get("tamano")
-    print("PEDIDO NUEVO:", nombre, telefono, direccion, pizza, tamano)
-    return redirect("/gracias")
+    # strip() borra los espacios de los costados
+    nombre = request.form.get("nombre", "").strip()
+    telefono = request.form.get("telefono", "").strip()
+    direccion = request.form.get("direccion", "").strip()
+    pizza = request.form.get("pizza", "").strip()
+    tamano = request.form.get("tamano", "").strip()
+
+    # 1) Que no falte ningún dato
+    if not (nombre and telefono and direccion and pizza and tamano):
+        return "Faltan datos: completá todos los campos del pedido.", 400
+
+    # 2) Que la pizza exista en la carta
+    nombres_validos = [p["nombre"] for p in pizzas]
+    if pizza not in nombres_validos:
+        return "Esa pizza no está en la carta.", 400
+
+    # 3) Que el tamaño sea uno de los válidos
+    if tamano not in TAMANOS:
+        return "Ese tamaño no es válido.", 400
+
+    # 4) Guardar el pedido en un archivo (una línea por pedido)
+    fecha = datetime.now().strftime("%Y-%m-%d %H:%M")
+    linea = f"{fecha} | {nombre} | {telefono} | {direccion} | {pizza} | {tamano}\n"
+    with open("pedidos.txt", "a", encoding="utf-8") as archivo:
+        archivo.write(linea)
+
+    print("PEDIDO NUEVO:", linea)
+    return redirect(url_for("gracias", nombre=nombre))
 
 @app.route("/gracias")
 def gracias():
-    return "¡Gracias por tu pedido!"    
+    nombre = request.args.get("nombre", "")
+    # escape() evita que alguien meta código raro en el nombre
+    return f"¡Gracias por tu pedido, {escape(nombre)}!"  
