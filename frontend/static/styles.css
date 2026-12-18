@@ -1,134 +1,170 @@
-:root {
-  --brasa: #D9531E;
-  --brasa-oscura: #B8441A;
-  --brasa-hover: #9C3914;
-  --carbon: #1E1A17;
-  --ceniza: #5C534C;
-  --crema: #F7EBD9;
-  --harina: #FFFAF2;
-  --masa: #E8D3B4;
-  --queso: #F2B33D;
-  --alto-barra: 64px;
-  --cuadro: 40px;
-  --cuadrille: conic-gradient(var(--brasa-oscura) 25%, var(--harina) 0% 50%, var(--brasa-oscura) 0% 75%, var(--harina) 0%);
-}
-
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-body {
-  font-family: "Nunito", sans-serif;
-  background: var(--crema);
-  color: var(--carbon);
-}
-
 h1, h2, .logo {
   font-family: "Shrikhand", cursive;
-  color: var(--brasa);
+  color: var(--tomate);
 }
 
+/* ---------- 1. PALETA Y VARIABLES ---------- */
+:root {
+  --albahaca: #1F3B2D;
+  --albahaca-clara: #2E5A43;
+  --crema: #F7EBD9;
+  --harina: #FFFAF2;
+  --masa: #E8D3B4;
+  --tomate: #E04A2F;
+  --tomate-oscuro: #B8361F;
+  --queso: #F2B33D;
+  --carbon: #1E1A17;
+  --ceniza: #5C534C;
+
+  --alto-barra: 64px;
+  --cuadro: 28px; /* lado de cada cuadro del cuadrillé */
+
+  /* 4 cuadrantes alternados; repetido cada (2 × --cuadro) da cuadros de --cuadro × --cuadro */
+  --cuadrille: conic-gradient(
+    var(--tomate) 25%, var(--harina) 0 50%,
+    var(--tomate) 0 75%, var(--harina) 0
+  );
+}
+@media (max-width: 600px) { :root { --alto-barra: 56px; --cuadro: 18px; } }
+
+html { scroll-padding-top: var(--alto-barra); }   /* las anclas no quedan tapadas por la barra */
+body { background: var(--crema); color: var(--carbon); font-family: "Nunito", sans-serif; }
+
+/* ---------- 2. BARRA SUPERIOR ---------- */
 .barra {
-  position: sticky;
-  top: 0;
-  z-index: 10;
+  position: fixed; inset: 0 0 auto 0; z-index: 50;
   height: var(--alto-barra);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 32px;
-  background: var(--carbon);
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding-inline: clamp(.75rem, 4vw, 3rem);
 }
-
-.barra .logo {
-  font-size: 1.8rem;
-  text-decoration: none;
+.barra-fondo {                     /* el fondo va aparte para poder hacerle fade */
+  position: absolute; inset: 0; z-index: -1;
+  background: var(--albahaca);
+  border-bottom: 1px solid var(--albahaca-clara);
 }
-
-.barra nav {
-  display: flex;
-  gap: 32px;
+.logo {
+  font-family: "Shrikhand", cursive; font-weight: 400;
+  font-size: 1.6rem; line-height: 1.05; white-space: nowrap;
+  color: var(--crema); text-decoration: none;
 }
-
+.barra nav { display: flex; gap: .25rem; margin-left: auto; }
 .barra nav a {
+  font-weight: 800; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--crema); text-decoration: none;
+  padding: .5rem .8rem; border-radius: 999px; transition: background-color .2s;
+}
+.barra nav a:hover, .barra nav a:focus-visible { background: var(--albahaca-clara); }
+
+.btn {
+  display: inline-block; cursor: pointer; border: 0;
+  background: var(--tomate-oscuro); color: var(--crema);
+  font: 800 .9rem "Nunito", sans-serif; text-decoration: none; white-space: nowrap;
+  padding: .65rem 1.2rem; border-radius: 999px; transition: filter .2s, transform .2s;
+}
+.btn:hover, .btn:focus-visible { filter: brightness(.9); transform: translateY(-1px); }
+.btn:focus-visible { outline: 3px solid var(--queso); outline-offset: 2px; }
+
+@media (max-width: 600px) {
+  .logo { font-size: 1.05rem; }
+  .barra { gap: .3rem; padding-inline: .6rem; }
+  .barra nav { gap: 0; }
+  .barra nav a { font-size: .66rem; padding: .4rem .35rem; letter-spacing: .03em; }
+  .barra .btn { font-size: .68rem; padding: .5rem .7rem; }
+}
+@media (max-width: 380px) {        /* celulares más angostos todavía */
+  .logo { font-size: .92rem; }
+  .barra nav a { font-size: .6rem; padding: .35rem .25rem; }
+  .barra .btn { font-size: .6rem; padding: .45rem .5rem; }
+}
+
+/* ---------- 3. HERO ---------- */
+.hero {
+  position: relative; z-index: 1;
+  background: var(--albahaca); color: var(--crema);
+  min-height: 72svh;                 /* versión sin animación: un hero cortito */
+  padding: calc(var(--alto-barra) + 4svh) 1.25rem 6svh;
+  display: grid; place-items: center; text-align: center;
+}
+.hero-contenido { display: flex; flex-direction: column; align-items: center; gap: clamp(.9rem, 2.6svh, 1.8rem); }
+.hero-titulo-caja { display: block; }   /* esta caja NO se mueve: sirve para medir */
+.hero-titulo {
+  display: inline-block; margin: 0; white-space: nowrap;
+  font-family: "Shrikhand", cursive; font-weight: 400;
+  font-size: clamp(2.5rem, 13vw, 10.5rem); line-height: 1.05;   /* a 390px entra entero */
   color: var(--crema);
-  text-decoration: none;
-  font-weight: 800;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
 }
-
-.barra nav a:hover {
-  color: var(--queso);
+.hero-linea { width: min(70vw, 520px); height: 2px; border-top: 2px solid var(--crema); } /* placeholder de la línea */
+.hero-sub { margin: 0; font-weight: 700; letter-spacing: .06em; font-size: clamp(1rem, 2.4vw, 1.45rem); color: var(--crema); }
+.hero-bajar {
+  position: absolute; left: 50%; bottom: clamp(1rem, 4svh, 2rem); transform: translateX(-50%);
+  font-weight: 800; font-size: .95rem; letter-spacing: .04em;
+  color: var(--crema); text-decoration: none; white-space: nowrap;
 }
+.hero-bajar:hover { color: var(--queso); }
 
-.boton-mamma {
-  background: var(--brasa-oscura);
-  color: #fff;
-  padding: 10px 22px;
-  border-radius: 999px;
-  font-weight: 800;
-  text-decoration: none;
-}
+/* ---------- 4. LA PORCIÓN (SVG) ---------- */
+.porcion { display: block; overflow: visible; }
+.p-masa    { fill: var(--masa);  stroke: var(--masa); stroke-width: 14; stroke-linejoin: round; }
+.p-salsa   { fill: var(--tomate); }
+.p-queso   { fill: var(--queso); stroke: var(--queso); stroke-width: 12; stroke-linejoin: round; }
+.p-pep     { fill: var(--tomate-oscuro); }
+.p-pep-pto { fill: var(--tomate); }
+.p-hoja    { fill: var(--albahaca-clara); stroke: var(--crema); stroke-width: 3; stroke-linejoin: round; }
+.p-nervio  { fill: none; stroke: var(--crema); stroke-width: 2.5; stroke-linecap: round; }
 
-.boton-mamma:hover {
-  background: var(--brasa-hover);
-}
+.porcion-casa { width: clamp(76px, 10vw, 112px); height: auto; margin: 0 auto .6rem; } /* la que queda sobre La carta */
+.vuelo { position: fixed; left: 0; top: 0; z-index: 40; pointer-events: none; transform-origin: 0 0; } /* el clon que vuela */
+.vuelo .porcion { width: 100%; height: auto; }
 
-/* ---------- CARTA ---------- */
-
+/* ---------- 5. LA CARTA, ENMARCADA CON CUADRILLÉ ---------- */
 .carta {
-  max-width: 1100px;
+  position: relative; z-index: 2;    /* por encima del hero */
+  background: var(--crema);
+  padding: clamp(1rem, 3vw, 2rem) clamp(.5rem, 3vw, 2rem) clamp(2rem, 5vw, 4rem);
+}
+.carta-marco {
+  /* ancho redondeado a múltiplo de 2 cuadros: el cuadrillé cierra justo en las esquinas */
+  width: round(down, min(100%, 1280px), calc(var(--cuadro) * 2));
   margin: 0 auto;
-  padding: 64px 24px;
+  border: var(--cuadro) solid transparent;   /* grosor del borde = 1 cuadro, igual en los 4 lados */
+  padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 3vw, 2.5rem) clamp(2rem, 4vw, 3.5rem);
+  background-image: linear-gradient(var(--crema), var(--crema)), var(--cuadrille);
+  background-clip: padding-box, border-box;
+  background-origin: padding-box, border-box;
+  background-size: auto, calc(var(--cuadro) * 2) calc(var(--cuadro) * 2);
+  background-repeat: no-repeat, round;
 }
-
+.carta-cabecera { text-align: center; margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
 .carta-titulo {
-  text-align: center;
-  font-size: clamp(3rem, 8vw, 6rem);
-  margin-bottom: 40px;
+  margin: 0; font-family: "Shrikhand", cursive; font-weight: 400;
+  font-size: clamp(2.8rem, 8vw, 5rem); line-height: 1.05; color: var(--tomate);
 }
+/* paneles: mismas clases, solo cambian colores */
+.panel        { background: var(--harina); color: var(--carbon); border: 2px solid var(--masa); }
+.panel-claro  { background: var(--harina); color: var(--carbon); border-color: var(--masa); }
+.panel-brasa  { background: var(--tomate-oscuro); color: var(--crema); border-color: var(--tomate-oscuro); }
+.pildora      { background: var(--tomate-oscuro); color: var(--crema); }
+.panel-brasa .pildora { background: var(--crema); color: var(--tomate-oscuro); }
 
-.carta-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-}
+/* ---------- 6. HACÉ TU PEDIDO: Mamma + botón ---------- */
+.pedido-mamma { display: flex; align-items: center; justify-content: center; gap: clamp(1rem, 4vw, 2.5rem); margin: 1rem auto 2rem; flex-wrap: wrap; }
+.pedido-mamma-img { height: clamp(150px, 22vw, 230px); width: auto; }
+.pedido-mamma-texto { text-align: left; }
+.pedido-mamma-texto p { margin: 0 0 .8rem; font-weight: 700; color: var(--ceniza); }
 
-.panel {
-  border-radius: 24px;
-  padding: 32px;
-}
-
-.panel-claro {
-  background: var(--harina);
-  border: 2px solid var(--masa);
-}
-
-.panel-brasa {
-  background: var(--brasa-oscura);
-  color: var(--harina);
-}
-
-.pildora {
-  display: inline-block;
-  font-family: "Shrikhand", cursive;
-  font-weight: 400;
-  font-size: 1.1rem;
-  background: var(--brasa-oscura);
-  color: #fff;
-  padding: 8px 28px;
-  border-radius: 999px;
-  margin-bottom: 20px;
-}
-
-.panel-brasa .pildora {
-  background: var(--harina);
-  color: var(--brasa-oscura);
-}
+/* ---------- 7. MODO ANIMADO (hero.js agrega la clase .js-animado) ---------- */
+.js-animado .hero { height: 100svh; min-height: 0; padding: 0 1.25rem; }  /* pantalla completa; ScrollTrigger lo clava */
+.js-animado .hero-linea { border-top-color: transparent; }   /* la línea la dibuja el SVG que vuela */
+.js-animado .carta { margin-top: -58svh; }                   /* la carta sube por encima del hero al final */
+.js-animado .barra-fondo, .js-animado .barra .logo,
+.js-animado .barra nav a, .js-animado .barra .btn { opacity: 0; }   /* barra escondida al principio */
+.js-animado .porcion-casa { visibility: hidden; }            /* aparece cuando termina de caer la del hero */
 
 .lista {
   list-style: none;
@@ -179,277 +215,6 @@ h1, h2, .logo {
 .pie {
   text-align: center;
   padding: 48px 24px;
-}
-
-/* =========================================================
-   ESCENA DEL HORNO (animación con scroll, solo CSS)
-   ========================================================= */
-
-/* PARTE 1: ESTADO NORMAL (sin animación) */
-
-.escena {
-  position: relative;
-}
-
-.escenario {
-  position: relative;
-  height: calc(100vh - var(--alto-barra));
-  min-height: 520px;
-  overflow: hidden;
-  container-type: size;
-  background: radial-gradient(circle at 75% 60%, var(--harina), var(--crema) 60%);
-
-  /* ---- MEDIDAS (acá se ajusta todo) ---- */
-  --alto-mamma: min(64cqh, 56cqw);
-  --alto-horno: calc(var(--alto-mamma) * 0.9);
-  --ratio-mamma: 1;
-  --ratio-horno: 1;
-  --margen: 4cqw;
-  --piso: calc(var(--cuadro) * 0.35);
-
-  /* ---- DÓNDE ESTÁ LA HOJA DE LA PALA ---- */
-  --pala-x: 0.14;
-  --pala-y: 0.15;
-
-  /* ---- DÓNDE ESTÁ LA PIZZA PINTADA ---- */
-  --boca-x: 0.53;
-  --boca-y: 0.61;
-
-  /* ---- LA PIZZA ---- */
-  --pizza: calc(var(--alto-mamma) * 0.4);  /* ALTO de la pizza: 40% del alto de Mamma */
-  --giro-pala: 0deg;                       /* inclinación sobre la pala */
-  --esc-boca: 0.4;                         /* tamaño al llegar al horno */
-  --arco: 14cqh;
-  --rebote: 3cqh;
-
-  /* ---- CUENTAS (no hace falta tocarlas) ---- */
-  --pala-cx: calc(var(--margen) + var(--alto-mamma) * var(--ratio-mamma) * var(--pala-x));
-  --pala-cy: calc(var(--piso) + var(--alto-mamma) * (1 - var(--pala-y)));
-  --boca-cx: calc(100cqw - var(--margen) - var(--alto-horno) * var(--ratio-horno) * (1 - var(--boca-x)));
-  --boca-cy: calc(var(--piso) + var(--alto-horno) * (1 - var(--boca-y)));
-  --dx: calc(var(--boca-cx) - var(--pala-cx));
-  --dy: calc(var(--pala-cy) - var(--boca-cy));
-}
-
-/* El piso de cuadrillé */
-.escenario::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: var(--cuadro);
-  background: var(--cuadrille) 0 0 / var(--cuadro) var(--cuadro) round;
-}
-
-.mamma {
-  position: absolute;
-  left: var(--margen);
-  bottom: var(--piso);
-  height: var(--alto-mamma);
-  width: calc(var(--alto-mamma) * var(--ratio-mamma));
-  object-fit: contain;
-  z-index: 1;
-}
-
-.horno {
-  position: absolute;
-  right: var(--margen);
-  bottom: var(--piso);
-  height: var(--alto-horno);
-  width: calc(var(--alto-horno) * var(--ratio-horno));
-  object-fit: contain;
-  z-index: 1;
-  filter: drop-shadow(0 0 24px var(--queso));
-}
-
-/* Las dos pizzas arrancan posadas en el centro de la pala */
-.pizza-cruda,
-.pizza-lista {
-  position: absolute;
-  left: var(--pala-cx);
-  bottom: var(--pala-cy);
-  translate: -50% 50%;
-  height: var(--pizza);
-  width: auto;
-  z-index: 3;
-}
-
-.pizza-cruda {
-  opacity: 0;
-}
-
-.pizza-lista {
-  transform: rotate(var(--giro-pala));
-  filter: drop-shadow(0 0 10px rgba(242, 179, 61, 0.7));
-}
-
-/* El globito: arriba de la cabeza de Mamma */
-.globito {
-  position: absolute;
-  left: calc(var(--margen) + var(--alto-mamma) * 0.3);
-  bottom: calc(var(--piso) + var(--alto-mamma) * 1.06);
-  z-index: 4;
-  opacity: 0;
-  white-space: nowrap;
-  background: var(--harina);
-  border: 3px solid var(--masa);
-  border-radius: 24px;
-  padding: 12px 22px;
-  font-weight: 800;
-  font-size: clamp(1rem, 3.2cqw, 1.5rem);
-}
-
-.globito::after {
-  content: "";
-  position: absolute;
-  left: 28px;
-  bottom: -14px;
-  border-style: solid;
-  border-width: 14px 12px 0 12px;
-  border-color: var(--masa) transparent transparent transparent;
-}
-
-/* Título y botón del final */
-.final {
-  position: absolute;
-  top: 8cqh;
-  left: 50%;
-  translate: -50% 0;
-  z-index: 4;
-  width: min(90cqw, 560px);
-  text-align: center;
-}
-
-.final-titulo {
-  font-size: clamp(2.4rem, 9cqw, 5.2rem);
-  line-height: 1;
-  margin-bottom: 20px;
-}
-
-.btn {
-  display: inline-block;
-  background: var(--brasa-oscura);
-  color: #fff;
-  padding: 12px 28px;
-  border-radius: 999px;
-  font-weight: 800;
-  text-decoration: none;
-}
-
-.btn:hover {
-  background: var(--brasa-hover);
-}
-
-/* PARTE 2: LA ANIMACIÓN (solo con soporte y sin reducir movimiento) */
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-
-    .escena {
-      height: 600vh;
-      view-timeline: --escena block;
-    }
-
-    .escenario {
-      position: sticky;
-      top: var(--alto-barra);
-    }
-
-    .globito {
-      animation: globito-sale linear both;
-      animation-timeline: --escena;
-      animation-range: contain 14% contain 20%;
-    }
-
-    .pizza-cruda {
-      animation: pizza-viaja linear both;
-      animation-timeline: --escena;
-      animation-range: contain 20% contain 50%;
-    }
-
-    .horno {
-      animation: cocina linear both;
-      animation-timeline: --escena;
-      animation-range: contain 50% contain 70%;
-    }
-
-    .pizza-lista {
-      animation: pizza-sale linear both;
-      animation-timeline: --escena;
-      animation-range: contain 70% contain 100%;
-    }
-
-    .final {
-      animation: final-entra linear both;
-      animation-timeline: --escena;
-      animation-range: contain 90% contain 98%;
-    }
-  }
-}
-
-@keyframes globito-sale {
-  from { opacity: 1; transform: translateY(0); }
-  to   { opacity: 0; transform: translateY(-2cqh); }
-}
-
-@keyframes pizza-viaja {
-  0%   { opacity: 1; transform: translate(0, 0) scale(1) rotate(var(--giro-pala)); }
-  25%  { transform: translate(calc(var(--dx) * 0.25), calc(var(--dy) * 0.25 - var(--arco) * 0.75))
-                    scale(calc(1 - (1 - var(--esc-boca)) * 0.25)) rotate(calc(var(--giro-pala) * 0.75)); }
-  50%  { transform: translate(calc(var(--dx) * 0.5), calc(var(--dy) * 0.5 - var(--arco)))
-                    scale(calc(1 - (1 - var(--esc-boca)) * 0.5)) rotate(calc(var(--giro-pala) * 0.5)); }
-  75%  { transform: translate(calc(var(--dx) * 0.75), calc(var(--dy) * 0.75 - var(--arco) * 0.75))
-                    scale(calc(1 - (1 - var(--esc-boca)) * 0.75)) rotate(calc(var(--giro-pala) * 0.25)); }
-  90%  { opacity: 1; }
-  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(var(--esc-boca)) rotate(0deg); }
-}
-
-@keyframes cocina {
-  0%   { filter: drop-shadow(0 0 6px rgba(242, 179, 61, 0.4)); }
-  20%  { filter: drop-shadow(0 0 30px var(--queso)); }
-  40%  { filter: drop-shadow(0 0 16px var(--brasa)); }
-  60%  { filter: drop-shadow(0 0 36px var(--queso)); }
-  80%  { filter: drop-shadow(0 0 20px var(--brasa)); }
-  100% { filter: drop-shadow(0 0 28px var(--queso)); }
-}
-
-@keyframes pizza-sale {
-  0%   { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(var(--esc-boca)) rotate(0deg); }
-  5%   { opacity: 1; }
-  20%  { transform: translate(calc(var(--dx) * 0.75), calc(var(--dy) * 0.75 - var(--arco) * 0.75))
-                    scale(calc(var(--esc-boca) + (1.12 - var(--esc-boca)) * 0.25)) rotate(calc(var(--giro-pala) * 0.25)); }
-  40%  { transform: translate(calc(var(--dx) * 0.5), calc(var(--dy) * 0.5 - var(--arco)))
-                    scale(calc(var(--esc-boca) + (1.12 - var(--esc-boca)) * 0.5)) rotate(calc(var(--giro-pala) * 0.5)); }
-  60%  { transform: translate(calc(var(--dx) * 0.25), calc(var(--dy) * 0.25 - var(--arco) * 0.75))
-                    scale(calc(var(--esc-boca) + (1.12 - var(--esc-boca)) * 0.75)) rotate(calc(var(--giro-pala) * 0.75)); }
-  80%  { transform: translate(0, 0) scale(1.12) rotate(var(--giro-pala));
-         animation-timing-function: ease-out; }
-  90%  { transform: translate(0, calc(var(--rebote) * -1)) scale(1.04) rotate(var(--giro-pala));
-         animation-timing-function: ease-in; }
-  100% { opacity: 1; transform: translate(0, 0) scale(1) rotate(var(--giro-pala)); }
-}
-
-@keyframes final-entra {
-  0%   { opacity: 0; visibility: hidden; transform: translateY(3cqh); }
-  1%   { visibility: visible; }
-  100% { opacity: 1; visibility: visible; transform: translateY(0); }
-}
-
-/* =========================================================
-   LA CARTA CON MARCO DE CUADRILLÉ
-   ========================================================= */
-
-@media (max-width: 600px) {
-  :root {
-    --cuadro: 24px;
-  }
-}
-
-/* Línea de cuadrillé, igual que el piso */
-.linea-cuadrille {
-  height: var(--cuadro);
-  background: var(--cuadrille) 0 0 / var(--cuadro) var(--cuadro) round;
 }
 
 /* ---------- CARTA: 3 columnas y más aire ---------- */
@@ -503,40 +268,84 @@ h1, h2, .logo {
   line-height: 1.4;
   opacity: 0.85;
 }
-/* ---------- FORMULARIO DE PEDIDO ---------- */
-.form-pedido {
-  display: grid;
-  gap: 8px;
-  max-width: 480px;
-  margin: 24px auto 0;
+/* ---------- LISTA DE PIZZAS PROPIA ---------- */
+
+/* El select original queda escondido, pero sigue validando el formulario */
+.form-pedido select.oculto {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 1px;
+  height: 1px;
+}
+
+.combo {
+  position: relative;
+}
+
+/* El botón cerrado: igual que los otros campos, con flecha */
+.combo-boton {
+  width: 100%;
   text-align: left;
-}
-
-.form-pedido label {
-  font-weight: 800;
-  margin-top: 8px;
-}
-
-.form-pedido input,
-.form-pedido select {
-  font: inherit;                 /* usa la misma tipografía de la web */
-  padding: 12px 14px;
-  background: var(--harina);
+  font: inherit;
+  padding: 12px 44px 12px 14px;
+  background-color: var(--harina);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--tomate-oscuro) 50%),
+    linear-gradient(135deg, var(--tomate-oscuro) 50%, transparent 50%);
+  background-position: calc(100% - 22px) 50%, calc(100% - 16px) 50%;
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
   border: 2px solid var(--masa);
   border-radius: 12px;
   color: var(--carbon);
-}
-
-.form-pedido input:focus,
-.form-pedido select:focus {
-  outline: none;
-  border-color: var(--brasa-oscura);   /* se marca al escribir */
-}
-
-.form-pedido .btn {
-  margin-top: 20px;
-  border: none;
   cursor: pointer;
+}
+
+.combo-boton:focus-visible {
+  outline: 3px solid var(--queso);
+}
+
+/* El panel abierto: flota debajo del botón y se puede scrollear */
+.combo-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 10;
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 8px;
+  background: var(--harina);
+  border: 2px solid var(--masa);
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(30, 26, 23, 0.18);
+}
+
+/* Títulos de grupo: Clásicas, Especiales, De la casa */
+.combo-grupo {
+  font-family: "Shrikhand", cursive;
+  color: var(--tomate-oscuro);
+  margin: 10px 8px 4px;
+}
+
+/* Cada pizza */
+.combo-item {
+  display: block;
+  width: 100%;
+  text-align: left;
   font: inherit;
-  font-weight: 800;
+  font-weight: 700;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  padding: 10px;
+  color: var(--carbon);
+  cursor: pointer;
+}
+
+.combo-item:hover,
+.combo-item:focus-visible {
+  background: var(--crema);
+  outline: none;
 }
