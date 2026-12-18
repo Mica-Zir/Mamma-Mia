@@ -93,6 +93,68 @@
   <footer class="pie">
     <p>Mamma Mia Pizza</p>
   </footer>
+<script>
+  // Lista de pizzas propia: reemplaza el desplegable del navegador
+  const select = document.getElementById("pizza");
 
+  if (select) {
+    // 1) La caja nueva: un botón y un panel que se abre y se cierra
+    const caja = document.createElement("div");
+    caja.className = "combo";
+
+    const boton = document.createElement("button");
+    boton.type = "button";
+    boton.className = "combo-boton";
+    boton.textContent = "Elegí tu pizza";
+
+    const panel = document.createElement("div");
+    panel.className = "combo-panel";
+    panel.hidden = true;
+
+    // 2) Armamos el panel con los grupos y las pizzas que ya tiene el select
+    select.querySelectorAll("optgroup").forEach(function (grupo) {
+      const titulo = document.createElement("p");
+      titulo.className = "combo-grupo";
+      titulo.textContent = grupo.label;
+      panel.appendChild(titulo);
+
+      grupo.querySelectorAll("option").forEach(function (opcion) {
+        const item = document.createElement("button");
+        item.type = "button";
+        item.className = "combo-item";
+        item.textContent = opcion.value;
+
+        // Al tocar una pizza: se guarda en el select, se muestra y se cierra
+        item.addEventListener("click", function () {
+          select.value = opcion.value;
+          boton.textContent = opcion.value;
+          panel.hidden = true;
+        });
+
+        panel.appendChild(item);
+      });
+    });
+
+    // 3) Abrir y cerrar
+    boton.addEventListener("click", function () {
+      panel.hidden = !panel.hidden;
+    });
+    document.addEventListener("click", function (e) {
+      if (!caja.contains(e.target)) panel.hidden = true;   // clic afuera
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") panel.hidden = true;         // tecla Esc
+    });
+
+    // 4) Poner la caja nueva y esconder el select original
+    caja.appendChild(boton);
+    caja.appendChild(panel);
+    select.parentNode.insertBefore(caja, select.nextSibling);
+    select.classList.add("oculto");
+  }
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="../static/animacion.js"></script>
 </body>
 </html>
