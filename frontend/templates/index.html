@@ -60,7 +60,7 @@
     <div class="fila">
       <span class="nombre">{{ pizza.nombre }}</span>
       <span class="puntos"></span>
-      <span class="precio">${{ pizza.precio }}</span>
+      <span class="precio">${{ "{:,}".format(pizza.precio).replace(",", ".") }}</span>
       <p class="desc">{{ pizza.descripcion }}</p>
     </div>
   {% endfor %}
@@ -74,7 +74,7 @@
     <div class="fila">
       <span class="nombre">{{ pizza.nombre }}</span>
       <span class="puntos"></span>
-      <span class="precio">${{ pizza.precio }}</span>
+      <span class="precio">${{ "{:,}".format(pizza.precio).replace(",", ".") }}</span>
       <p class="desc">{{ pizza.descripcion }}</p>
     </div>
   {% endfor %}
@@ -87,7 +87,7 @@
     <div class="fila">
       <span class="nombre">{{ pizza.nombre }}</span>
       <span class="puntos"></span>
-      <span class="precio">${{ pizza.precio }}</span>
+      <span class="precio">${{ "{:,}".format(pizza.precio).replace(",", ".") }}</span>
       <p class="desc">{{ pizza.descripcion }}</p>
     </div>
   {% endfor %}

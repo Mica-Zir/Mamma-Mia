@@ -136,11 +136,20 @@ body { background: var(--crema); color: var(--carbon); font-family: "Nunito", sa
   padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1rem, 3.5vw, 3rem) clamp(2rem, 4vw, 3.5rem);
 }
 .carta-hoja .carta-grid {
-  width: 100%; margin-inline: auto; gap: 20px;
-  /* tantas columnas como entren, mínimo 240px cada una: 4 en compu, 2 en tablet, 1 en celu */
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  width: 100%; margin-inline: auto; gap: 24px;
+  /* paneles anchos: 2 por fila en compu, 1 en tablet y celu */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr));
 }
-.carta-hoja .panel { padding: 24px 20px; }
+.carta-hoja .panel { padding: 28px clamp(18px, 3vw, 36px) 12px; }
+
+/* los gustos adentro de cada panel: 2 columnas (1 si no entran), balanceadas solas */
+.carta .panel .lista { column-width: 230px; column-count: 2; column-gap: 40px; }
+.carta .panel .fila { break-inside: avoid; margin-bottom: 20px; }
+
+/* tipografía de antes: nombre normal (sin mayúsculas), descripción liviana */
+.carta .panel .nombre { text-transform: none; font-weight: 800; font-size: 1.05rem; letter-spacing: normal; }
+.carta .panel .precio { font-weight: 800; font-size: 1.05rem; }
+.carta .panel .desc   { font-weight: 400; font-size: .9rem; opacity: .85; text-transform: none; }
 /* botón grande al final de la carta: lleva a la página del pedido */
 .carta-cta { text-align: center; margin-top: clamp(1.5rem, 3vw, 2.5rem); }
 .btn-grande { font-size: 1.15rem; padding: 1rem 2.6rem; }   /* celu: una columna */
@@ -160,8 +169,8 @@ body { background: var(--crema); color: var(--carbon); font-family: "Nunito", sa
 
 /* píldoras de categoría */
 .carta .panel .pildora {
-  display: inline-block; margin: 0 0 1.4rem;
-  padding: 8px 28px; border-radius: 999px;
+  display: block; width: fit-content; margin: 0 auto 1.6rem;   /* centrada arriba del panel */
+  padding: 8px 28px; white-space: nowrap; border-radius: 999px;
   font-family: "Shrikhand", cursive; font-weight: 400; font-size: 1.05rem; white-space: nowrap;
   line-height: 1.3; letter-spacing: normal; text-transform: none;
   background: var(--tomate-oscuro); color: var(--crema);
@@ -435,3 +444,11 @@ body { background: var(--crema); color: var(--carbon); font-family: "Nunito", sa
   font-size: 2.1rem; color: var(--tomate);
 }
 .popup-caja p { margin: 0 0 1.4rem; font-weight: 700; color: var(--ceniza); }
+
+/* cuadrillé verde (paleta Albahaca): lo usan la carta, la página del pedido y la línea del footer */
+:root {
+  --cuadrille: conic-gradient(
+    var(--albahaca-clara) 25%, var(--albahaca) 0 50%,
+    var(--albahaca-clara) 0 75%, var(--albahaca) 0
+  );
+}
