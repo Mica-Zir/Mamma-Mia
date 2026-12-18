@@ -486,3 +486,32 @@ body { background: var(--crema); color: var(--carbon); font-family: "Nunito", sa
   .form-pedido optgroup { font: 800 .85rem "Nunito", sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--tomate-oscuro); }
   .form-pedido optgroup option { text-transform: none; letter-spacing: normal; }
 }
+
+/* ---------- CARTA COMPACTA: que entre entera en una pantalla ---------- */
+.carta { padding-block: clamp(12px, 2.5svh, 28px); }                         /* menos mantel arriba y abajo */
+.carta-hoja { max-width: 1600px; padding: clamp(.8rem, 2.5svh, 1.8rem) clamp(1rem, 3vw, 2.5rem); }
+.carta-hoja .carta-cabecera { margin-bottom: clamp(.8rem, 2.5svh, 1.5rem); }
+.carta-hoja .carta-porcion  { width: clamp(52px, 8svh, 92px); margin-bottom: .4rem; }
+.carta-hoja .carta-titulo   { font-size: clamp(2.2rem, 6.5svh, 4rem); }
+
+.carta-hoja .carta-grid { grid-template-columns: 1fr; gap: 20px; }           /* celu: 1 panel por fila */
+.carta .panel .lista { column-count: 1; }
+@media (min-width: 760px) {                                                  /* tablet / compu chica */
+  .carta-hoja .carta-grid { grid-template-columns: 1fr 1fr; }
+  .carta .panel .lista { column-width: 200px; column-count: 2; column-gap: 32px; }
+}
+@media (min-width: 1400px) {                                                 /* compu grande: los 4 paneles en fila */
+  .carta-hoja .carta-grid { grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .carta .panel .lista { column-count: 1; }
+}
+
+.carta-hoja .panel { padding: 20px clamp(16px, 1.8vw, 28px) 6px; }
+.carta .panel .pildora { margin-bottom: 1rem; }
+.carta .panel .fila  { margin-bottom: 10px; }
+.carta .panel .nombre, .carta .panel .precio { font-size: 1rem; }
+.carta .panel .desc  { font-size: .8rem; margin-top: 3px; }
+.carta-cta { margin-top: clamp(.8rem, 2.5svh, 1.5rem); }
+
+/* ---------- Shrikhand en botones grandes y títulos del formulario ---------- */
+.btn-grande, .form-pedido .btn, .popup-caja .btn { font-family: "Shrikhand", cursive; font-weight: 400; letter-spacing: .01em; }
+.form-pedido label { font-family: "Shrikhand", cursive; font-weight: 400; font-size: 1.05rem; color: var(--tomate-oscuro); }
