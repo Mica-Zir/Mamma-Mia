@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hacé tu pedido · Mamma Mia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Shrikhand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../static/styles.css">
+</head>
+<body class="pagina-pedido">
+  <header class="barra">
+    <div class="barra-fondo"></div>
+    <a class="logo" href="{{ url_for('inicio') }}">Mamma Mia</a>
+    <nav><a href="{{ url_for('inicio') }}#carta">Volver a la carta</a></nav>
+    <a class="btn" href="https://wa.me/5493415550123" target="_blank" rel="noopener">Hablale a Mamma!</a>
+  </header>
+
+  <main>
+    <div class="pedido-tarjeta">
+      <h1>Hacé tu pedido</h1>
+      <p class="pedido-intro">Completá tus datos y Mamma se pone a cocinar.</p>
+
+      <form class="form-pedido" action="/pedido" method="post">
+        <div class="campo"><label for="nombre">Nombre</label>
+          <input type="text" id="nombre" name="nombre" required></div>
+        <div class="campo"><label for="telefono">Teléfono</label>
+          <input type="tel" id="telefono" name="telefono" required></div>
+        <div class="campo campo-ancho"><label for="direccion">Dirección</label>
+          <input type="text" id="direccion" name="direccion" required></div>
+
+        <div class="campo"><label for="pizza">Pizza o producto</label>
+          <select id="pizza" name="pizza" required>
+            <option value="">Elegí de la carta</option>
+            <optgroup label="Clásicas">
+              {% for p in pizzas if p.categoria == "clasicas" %}<option value="{{ p.nombre }}">{{ p.nombre }}</option>{% endfor %}
+            </optgroup>
+            <optgroup label="Especiales">
+              {% for p in pizzas if p.categoria == "especiales" %}<option value="{{ p.nombre }}">{{ p.nombre }}</option>{% endfor %}
+            </optgroup>
+            <optgroup label="De la casa">
+              {% for p in pizzas if p.categoria == "casa" %}<option value="{{ p.nombre }}">{{ p.nombre }}</option>{% endfor %}
+            </optgroup>
+            <optgroup label="Para acompañar">
+              {% for p in pizzas if p.categoria == "acompanar" %}<option value="{{ p.nombre }}">{{ p.nombre }}</option>{% endfor %}
+            </optgroup>
+          </select></div>
+
+        <div class="campo"><label for="tamano">Tamaño (solo pizzas)</label>
+          <select id="tamano" name="tamano">
+            <option value="">Elegí el tamaño</option>
+            <option value="grande">Grande (8 porciones)</option>
+            <option value="chica">Chica (4 porciones)</option>
+            <option value="porcion">Porción</option>
+          </select></div>
+
+        <button type="submit" class="btn btn-grande campo-ancho">Pedir</button>
+      </form>
+    </div>
+
+    {% if gracias %}
+    <div class="popup">
+      <div class="popup-caja" role="dialog" aria-modal="true" aria-labelledby="popup-titulo">
+        <h2 id="popup-titulo">¡Gracias, {{ gracias }}!</h2>
+        <p>Recibimos tu pedido. Mamma ya se puso a cocinar.</p>
+        <a class="btn" href="{{ url_for('hacer_pedido') }}">Listo</a>
+      </div>
+    </div>
+    {% endif %}
+  </main>
+</body>
+</html>
