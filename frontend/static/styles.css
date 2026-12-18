@@ -515,12 +515,3 @@ body { background: var(--crema); color: var(--carbon); font-family: "Nunito", sa
 /* ---------- Shrikhand en botones grandes y títulos del formulario ---------- */
 .btn-grande, .form-pedido .btn, .popup-caja .btn { font-family: "Shrikhand", cursive; font-weight: 400; letter-spacing: .01em; }
 .form-pedido label { font-family: "Shrikhand", cursive; font-weight: 400; font-size: 1.05rem; color: var(--tomate-oscuro); }
-
-/* ---------- CARTA EN NARANJA CON LETRA CREMA (como el panel Especiales) ---------- */
-.carta-hoja { background: var(--tomate); }
-.carta-hoja .carta-titulo { color: var(--crema); }
-.carta .panel, .carta .panel-claro, .carta .panel-brasa {
-  background: var(--tomate-oscuro); color: var(--crema); border-color: var(--tomate-oscuro);
-}
-.carta .panel .desc { color: var(--crema); }
-.carta .panel .pildora, .carta .panel-brasa .pildora { background: var(--crema); color: var(--tomate-oscuro); }
