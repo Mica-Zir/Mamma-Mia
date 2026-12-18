@@ -242,9 +242,6 @@ body { background: var(--crema); color: var(--carbon); font-family: "Nunito", sa
 /* ---------- CARTA: 3 columnas y más aire ---------- */
 
 /* La carta un poquito más ancha para que entren 3 columnas */
-.carta {
-  max-width: 1280px;
-}
 
 /* Columnas automáticas: 3 en pantalla grande, 2 o 1 si no entran.
    Cada columna mide al menos 300px. */
@@ -371,3 +368,26 @@ body { background: var(--crema); color: var(--carbon); font-family: "Nunito", sa
   background: var(--crema);
   outline: none;
 }
+
+/* la sección es el mantel: ocupa todo el ancho de la pantalla */
+.carta { width: 100%; max-width: none; margin-inline: 0; }
+/* la hoja va centrada arriba del mantel */
+.carta .carta-hoja { width: 100%; max-width: 1100px; margin-inline: auto; }
+
+/* formulario de pedido con la paleta Albahaca */
+.form-pedido { display: grid; gap: .5rem; max-width: 480px; margin: 0 auto; text-align: left; }
+.form-pedido label { font-weight: 800; color: var(--carbon); }
+.form-pedido input,
+.form-pedido select {
+  width: 100%; font: 600 1rem "Nunito", sans-serif; color: var(--carbon);
+  background-color: var(--harina);
+  border: 2px solid var(--masa); border-radius: 12px; padding: .7rem 1rem;
+}
+.form-pedido select {
+  appearance: none; cursor: pointer; padding-right: 2.6rem;   /* sacamos la flecha del navegador... */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23B8361F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 1rem center; background-size: 12px 8px;  /* ...y ponemos la nuestra */
+}
+.form-pedido input:focus-visible,
+.form-pedido select:focus-visible { outline: 3px solid var(--queso); border-color: var(--tomate-oscuro); }
+.form-pedido optgroup { font-weight: 800; color: var(--tomate-oscuro); }
