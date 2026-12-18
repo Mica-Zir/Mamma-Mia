@@ -503,3 +503,40 @@ h1, h2, .logo {
   line-height: 1.4;
   opacity: 0.85;
 }
+/* ---------- FORMULARIO DE PEDIDO ---------- */
+.form-pedido {
+  display: grid;
+  gap: 8px;
+  max-width: 480px;
+  margin: 24px auto 0;
+  text-align: left;
+}
+
+.form-pedido label {
+  font-weight: 800;
+  margin-top: 8px;
+}
+
+.form-pedido input,
+.form-pedido select {
+  font: inherit;                 /* usa la misma tipografía de la web */
+  padding: 12px 14px;
+  background: var(--harina);
+  border: 2px solid var(--masa);
+  border-radius: 12px;
+  color: var(--carbon);
+}
+
+.form-pedido input:focus,
+.form-pedido select:focus {
+  outline: none;
+  border-color: var(--brasa-oscura);   /* se marca al escribir */
+}
+
+.form-pedido .btn {
+  margin-top: 20px;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+}

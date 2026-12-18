@@ -32,6 +32,15 @@ pizzas = [
     {"nombre": "Diavola", "descripcion": "Muzzarella, salame picante y ají", "precio": 30000, "imagen": "diavola.png", "categoria": "casa"},
     {"nombre": "Fugazza rellena", "descripcion": "Fugazza rellena de muzzarella, cebolla y parmesano", "precio": 38000, "imagen": "fugazza-rellena.png", "categoria": "casa"},
     {"nombre": "Braseada", "descripcion": "Muzzarella, carne braseada y morrón asado", "precio": 34000, "imagen": "braseada.png", "categoria": "casa"},
+    
+    # --- PARA ACOMPAÑAR ---
+    {"nombre": "Fainá", "descripcion": "Porción de fainá de garbanzos", "precio": 3000, "imagen": "faina.png", "categoria": "acompanar"},
+    {"nombre": "Empanada de carne", "descripcion": "Carne cortada a cuchillo, cebolla y huevo", "precio": 2800, "imagen": "empanada-carne.png", "categoria": "acompanar"},
+    {"nombre": "Empanada de jamón y queso", "descripcion": "Jamón cocido y muzzarella", "precio": 2800, "imagen": "empanada-jamon-queso.png", "categoria": "acompanar"},
+    {"nombre": "Empanada de humita", "descripcion": "Choclo cremoso y cebolla de verdeo", "precio": 2800, "imagen": "empanada-humita.png", "categoria": "acompanar"},
+    {"nombre": "Gaseosa 1,5 L", "descripcion": "Línea cola, naranja o lima limón", "precio": 8000, "imagen": "gaseosa.png", "categoria": "acompanar"},
+    {"nombre": "Cerveza 1 L", "descripcion": "Rubia, bien fría", "precio": 6000, "imagen": "cerveza.png", "categoria": "acompanar"},
+    {"nombre": "Agua mineral", "descripcion": "Botella de 500 ml, con o sin gas", "precio": 2000, "imagen": "agua.png", "categoria": "acompanar"},
 ]
 
 TAMANOS = ["grande", "chica", "porcion"]
