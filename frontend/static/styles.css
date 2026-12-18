@@ -391,3 +391,15 @@ body { background: var(--crema); color: var(--carbon); font-family: "Nunito", sa
 .form-pedido input:focus-visible,
 .form-pedido select:focus-visible { outline: 3px solid var(--queso); border-color: var(--tomate-oscuro); }
 .form-pedido optgroup { font-weight: 800; color: var(--tomate-oscuro); }
+
+/* Mamma apoyada en la esquina inferior derecha del footer */
+.pie { position: relative; }
+.pie-mamma {
+  position: absolute; right: clamp(1rem, 4vw, 3rem); bottom: 0;
+  height: clamp(120px, 16vw, 200px); width: auto;
+  pointer-events: none;                 /* no tapa los links que tenga abajo */
+}
+@media (max-width: 700px) {
+  .pie { padding-bottom: 7rem; }        /* lugar para que no pise el texto de abajo */
+  .pie-mamma { height: 100px; }
+}
