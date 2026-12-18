@@ -143,8 +143,16 @@ body { background: var(--crema); color: var(--carbon); font-family: "Nunito", sa
 .carta-hoja .panel { padding: 28px clamp(18px, 3vw, 36px) 12px; }
 
 /* los gustos adentro de cada panel: 2 columnas (1 si no entran), balanceadas solas */
-.carta .panel .lista { column-width: 230px; column-count: 2; column-gap: 40px; }
-.carta .panel .fila { break-inside: avoid; margin-bottom: 20px; }
+.carta .panel .lista { column-width: 200px; column-count: 2; column-gap: 32px; }
+.carta .panel .fila {
+  break-inside: avoid; margin-bottom: 20px;
+  /* nombre | puntitos | precio, el precio siempre pegado a la derecha; la descripción abajo */
+  display: grid; grid-template-columns: minmax(0, max-content) minmax(16px, 1fr) auto;
+  column-gap: 10px; align-items: baseline;
+}
+.carta .panel .puntos  { min-width: 0; }
+.carta .panel .precio  { white-space: nowrap; text-align: right; }
+.carta .panel .desc    { grid-column: 1 / -1; margin: 6px 0 0; }
 
 /* tipografía de antes: nombre normal (sin mayúsculas), descripción liviana */
 .carta .panel .nombre { text-transform: none; font-weight: 800; font-size: 1.05rem; letter-spacing: normal; }
@@ -448,7 +456,33 @@ body { background: var(--crema); color: var(--carbon); font-family: "Nunito", sa
 /* cuadrillé verde (paleta Albahaca): lo usan la carta, la página del pedido y la línea del footer */
 :root {
   --cuadrille: conic-gradient(
-    var(--albahaca-clara) 25%, var(--albahaca) 0 50%,
-    var(--albahaca-clara) 0 75%, var(--albahaca) 0
+    var(--albahaca) 25%, var(--crema) 0 50%,
+    var(--albahaca) 0 75%, var(--crema) 0
   );
+}
+
+/* desplegables del formulario con el estilo de la paleta (Chrome y Edge recientes, sin JavaScript) */
+@supports (appearance: base-select) {
+  .form-pedido select,
+  .form-pedido select::picker(select) { appearance: base-select; }
+  .form-pedido select {
+    display: flex; align-items: center; justify-content: space-between;
+    background-image: none; padding: .75rem 1rem;
+  }
+  .form-pedido select::picker-icon { color: var(--tomate-oscuro); transition: rotate .2s; }
+  .form-pedido select:open::picker-icon { rotate: 180deg; }
+  .form-pedido select::picker(select) {
+    background: var(--harina); border: 2px solid var(--masa); border-radius: 14px;
+    padding: 8px; margin-top: 6px; max-height: 320px;
+    box-shadow: 0 12px 28px color-mix(in srgb, var(--carbon) 25%, transparent);
+  }
+  .form-pedido option {
+    padding: .6rem .9rem; border-radius: 8px; cursor: pointer;
+    font: 600 1rem "Nunito", sans-serif; color: var(--carbon);
+  }
+  .form-pedido option:hover, .form-pedido option:focus { background: var(--masa); }
+  .form-pedido option:checked { background: var(--tomate-oscuro); color: var(--crema); }
+  .form-pedido option::checkmark { display: none; }
+  .form-pedido optgroup { font: 800 .85rem "Nunito", sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--tomate-oscuro); }
+  .form-pedido optgroup option { text-transform: none; letter-spacing: normal; }
 }
