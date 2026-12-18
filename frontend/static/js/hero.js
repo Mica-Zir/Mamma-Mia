@@ -114,9 +114,14 @@
         start: "top top",
         end: () => "+=" + recorrido(),
         pin: true,                 // clava el hero mientras dura la animación
-        scrub: 1,                  // sigue al scroll con 1 segundo de "suavidad"
+        scrub: 0.5,                  // sigue al scroll con 1 segundo de "suavidad"
         anticipatePin: 1,
         invalidateOnRefresh: true, // si cambia el tamaño de pantalla, recalcula las medidas
+        // RELEVO SEGURO: la animación va un poquito atrás del scroll. Si alguien scrollea rápido y se pasa
+        // del final, la porción que vuela aterrizaría en un lugar viejo. Por eso, apenas se sale del pin,
+        // la que vuela se esconde y queda la de la carta, que es parte normal de la página y scrollea con ella.
+        onLeave: () => { gsap.set(vuelo, { autoAlpha: 0 }); gsap.set(casa, { autoAlpha: 1 }); },
+        onEnterBack: () => { gsap.set(vuelo, { autoAlpha: 1 }); gsap.set(casa, { autoAlpha: 0 }); },
       },
     });
 
