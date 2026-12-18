@@ -118,45 +118,72 @@ body { background: var(--crema); color: var(--carbon); font-family: "Nunito", sa
 .p-hoja    { fill: var(--albahaca-clara); stroke: var(--crema); stroke-width: 3; stroke-linejoin: round; }
 .p-nervio  { fill: none; stroke: var(--crema); stroke-width: 2.5; stroke-linecap: round; }
 
-.porcion-casa { width: clamp(76px, 10vw, 112px); height: auto; margin: 0 auto .6rem; } /* la que queda sobre La carta */
+.porcion-casa { width: 100%; height: auto; } /* la que queda sobre La carta */
 .vuelo { position: fixed; left: 0; top: 0; z-index: 40; pointer-events: none; transform-origin: 0 0; } /* el clon que vuela */
 .vuelo .porcion { width: 100%; height: auto; }
 
-/* ---------- 5. LA CARTA, ENMARCADA CON CUADRILLÉ ---------- */
+/* ---------- 5. LA CARTA SOBRE UN MANTEL A CUADROS ---------- */
 .carta {
-  position: relative; z-index: 2;    /* por encima del hero */
-  background: var(--crema);
-  padding: clamp(1rem, 3vw, 2rem) clamp(.5rem, 3vw, 2rem) clamp(2rem, 5vw, 4rem);
+  position: relative; z-index: 2;                      /* por encima del hero */
+  /* el mantel: toda la sección, de borde a borde, con el cuadrillé de fondo */
+  background: var(--cuadrille) 0 0 / calc(var(--cuadro) * 2) calc(var(--cuadro) * 2);
+  padding: clamp(16px, 4vw, 56px);                     /* mantel visible alrededor de la hoja (16px en celu) */
 }
-.carta-marco {
-  /* ancho redondeado a múltiplo de 2 cuadros: el cuadrillé cierra justo en las esquinas */
-  width: round(down, min(100%, 1280px), calc(var(--cuadro) * 2));
-  margin: 0 auto;
-  border: var(--cuadro) solid transparent;   /* grosor del borde = 1 cuadro, igual en los 4 lados */
-  padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 3vw, 2.5rem) clamp(2rem, 4vw, 3.5rem);
-  background-image: linear-gradient(var(--crema), var(--crema)), var(--cuadrille);
-  background-clip: padding-box, border-box;
-  background-origin: padding-box, border-box;
-  background-size: auto, calc(var(--cuadro) * 2) calc(var(--cuadro) * 2);
-  background-repeat: no-repeat, round;
+.carta-hoja {                                          /* la "hoja" de la carta, centrada */
+  max-width: 1100px; margin: 0 auto;
+  background: var(--crema); border-radius: 24px;
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--carbon) 25%, transparent);
+  padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1rem, 3.5vw, 3rem) clamp(2rem, 4vw, 3.5rem);
 }
+.carta-hoja .carta-grid { width: 100%; margin-inline: auto; }
+@media (max-width: 600px) { .carta-hoja .carta-grid { grid-template-columns: 1fr; } }   /* celu: una columna */
+
 .carta-cabecera { text-align: center; margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+/* lugar reservado para la porción: tamaño fijo, así la página no se mueve cuando aparece */
+.carta-porcion { width: clamp(76px, 10vw, 112px); aspect-ratio: 400 / 470; margin: 0 auto clamp(.9rem, 2vw, 1.4rem); }
 .carta-titulo {
   margin: 0; font-family: "Shrikhand", cursive; font-weight: 400;
   font-size: clamp(2.8rem, 8vw, 5rem); line-height: 1.05; color: var(--tomate);
 }
+
 /* paneles: mismas clases, solo cambian colores */
 .panel        { background: var(--harina); color: var(--carbon); border: 2px solid var(--masa); }
 .panel-claro  { background: var(--harina); color: var(--carbon); border-color: var(--masa); }
 .panel-brasa  { background: var(--tomate-oscuro); color: var(--crema); border-color: var(--tomate-oscuro); }
-.pildora      { background: var(--tomate-oscuro); color: var(--crema); }
-.panel-brasa .pildora { background: var(--crema); color: var(--tomate-oscuro); }
 
-/* ---------- 6. HACÉ TU PEDIDO: Mamma + botón ---------- */
-.pedido-mamma { display: flex; align-items: center; justify-content: center; gap: clamp(1rem, 4vw, 2.5rem); margin: 1rem auto 2rem; flex-wrap: wrap; }
-.pedido-mamma-img { height: clamp(150px, 22vw, 230px); width: auto; }
-.pedido-mamma-texto { text-align: left; }
-.pedido-mamma-texto p { margin: 0 0 .8rem; font-weight: 700; color: var(--ceniza); }
+/* píldoras de categoría */
+.carta .panel .pildora {
+  display: inline-block; margin: 0 0 1.4rem;
+  padding: 8px 28px; border-radius: 999px;
+  font-family: "Shrikhand", cursive; font-weight: 400; font-size: 1.15rem;
+  line-height: 1.3; letter-spacing: normal; text-transform: none;
+  background: var(--tomate-oscuro); color: var(--crema);
+}
+.carta .panel-brasa .pildora { background: var(--crema); color: var(--tomate-oscuro); }
+
+/* ---------- 6. LÍNEA DE MANTEL + FOOTER ---------- */
+.linea-mantel {                                        /* cierra con el mismo cuadrillé que la carta */
+  height: calc(var(--cuadro) * 2);
+  background: var(--cuadrille) 0 0 / calc(var(--cuadro) * 2) calc(var(--cuadro) * 2);
+}
+.pie { background: var(--albahaca); color: var(--crema); padding: clamp(2.5rem, 6vw, 4rem) 1.25rem 1.5rem; font-family: "Nunito", sans-serif; }
+.pie-columnas {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; text-align: center;
+}
+.pie-col h3 { margin: 0 0 1rem; font-family: "Shrikhand", cursive; font-weight: 400; font-size: 1.5rem; color: var(--crema); }
+.pie-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; }
+.pie-col a { color: var(--crema); text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: .5rem; transition: color .2s; }
+.pie-col a:hover, .pie-col a:focus-visible { color: var(--queso); }   /* al pasar el mouse */
+.pie-col svg { width: 20px; height: 20px; flex: none; }
+.pie-col li { font-weight: 700; }
+.pie-col small { display: block; font-weight: 400; font-size: .85rem; color: var(--masa); }  /* tono más suave */
+.pie-copy {
+  max-width: 1100px; margin: 2.5rem auto 0; padding-top: 1.25rem;
+  border-top: 1px solid var(--albahaca-clara);
+  text-align: center; font-size: .8rem; color: var(--crema);
+}
+@media (max-width: 700px) { .pie-columnas { grid-template-columns: 1fr; gap: 2rem; } }   /* celu: una debajo de la otra */
 
 /* ---------- 7. MODO ANIMADO (hero.js agrega la clase .js-animado) ---------- */
 .js-animado .hero { height: 100svh; min-height: 0; padding: 0 1.25rem; }  /* pantalla completa; ScrollTrigger lo clava */
@@ -211,18 +238,10 @@ body { background: var(--crema); color: var(--carbon); font-family: "Nunito", sa
   }
 }
 
-.pedido,
-.pie {
-  text-align: center;
-  padding: 48px 24px;
-}
 
 /* ---------- CARTA: 3 columnas y más aire ---------- */
 
 /* La carta un poquito más ancha para que entren 3 columnas */
-.carta {
-  max-width: 1280px;
-}
 
 /* Columnas automáticas: 3 en pantalla grande, 2 o 1 si no entran.
    Cada columna mide al menos 300px. */
@@ -348,4 +367,39 @@ body { background: var(--crema); color: var(--carbon); font-family: "Nunito", sa
 .combo-item:focus-visible {
   background: var(--crema);
   outline: none;
+}
+
+/* la sección es el mantel: ocupa todo el ancho de la pantalla */
+.carta { width: 100%; max-width: none; margin-inline: 0; }
+/* la hoja va centrada arriba del mantel */
+.carta .carta-hoja { width: 100%; max-width: 1100px; margin-inline: auto; }
+
+/* formulario de pedido con la paleta Albahaca */
+.form-pedido { display: grid; gap: .5rem; max-width: 480px; margin: 0 auto; text-align: left; }
+.form-pedido label { font-weight: 800; color: var(--carbon); }
+.form-pedido input,
+.form-pedido select {
+  width: 100%; font: 600 1rem "Nunito", sans-serif; color: var(--carbon);
+  background-color: var(--harina);
+  border: 2px solid var(--masa); border-radius: 12px; padding: .7rem 1rem;
+}
+.form-pedido select {
+  appearance: none; cursor: pointer; padding-right: 2.6rem;   /* sacamos la flecha del navegador... */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23B8361F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 1rem center; background-size: 12px 8px;  /* ...y ponemos la nuestra */
+}
+.form-pedido input:focus-visible,
+.form-pedido select:focus-visible { outline: 3px solid var(--queso); border-color: var(--tomate-oscuro); }
+.form-pedido optgroup { font-weight: 800; color: var(--tomate-oscuro); }
+
+/* Mamma apoyada en la esquina inferior derecha del footer */
+.pie { position: relative; }
+.pie-mamma {
+  position: absolute; right: clamp(1rem, 4vw, 3rem); bottom: 0;
+  height: clamp(120px, 16vw, 200px); width: auto;
+  pointer-events: none;                 /* no tapa los links que tenga abajo */
+}
+@media (max-width: 700px) {
+  .pie { padding-bottom: 7rem; }        /* lugar para que no pise el texto de abajo */
+  .pie-mamma { height: 100px; }
 }
