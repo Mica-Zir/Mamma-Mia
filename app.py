@@ -82,10 +82,15 @@ def pedido():
         archivo.write(linea)
 
     print("PEDIDO NUEVO:", linea)
-    return redirect(url_for("gracias", nombre=nombre))
+    return redirect(url_for("hacer_pedido", gracias=nombre))
 
 @app.route("/gracias")
 def gracias():
     nombre = request.args.get("nombre", "")
     # escape() evita que alguien meta código raro en el nombre
-    return f"¡Gracias por tu pedido, {escape(nombre)}!"  
+    return f"¡Gracias por tu pedido, {escape(nombre)}!"
+
+
+@app.route("/hacer-pedido")
+def hacer_pedido():
+    return render_template("pedido.html", pizzas=pizzas, gracias=request.args.get("gracias"))

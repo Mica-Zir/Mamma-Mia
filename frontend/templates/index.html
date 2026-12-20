@@ -60,7 +60,7 @@
     <div class="fila">
       <span class="nombre">{{ pizza.nombre }}</span>
       <span class="puntos"></span>
-      <span class="precio">${{ pizza.precio }}</span>
+      <span class="precio">${{ "{:,}".format(pizza.precio).replace(",", ".") }}</span>
       <p class="desc">{{ pizza.descripcion }}</p>
     </div>
   {% endfor %}
@@ -74,7 +74,7 @@
     <div class="fila">
       <span class="nombre">{{ pizza.nombre }}</span>
       <span class="puntos"></span>
-      <span class="precio">${{ pizza.precio }}</span>
+      <span class="precio">${{ "{:,}".format(pizza.precio).replace(",", ".") }}</span>
       <p class="desc">{{ pizza.descripcion }}</p>
     </div>
   {% endfor %}
@@ -87,74 +87,34 @@
     <div class="fila">
       <span class="nombre">{{ pizza.nombre }}</span>
       <span class="puntos"></span>
-      <span class="precio">${{ pizza.precio }}</span>
+      <span class="precio">${{ "{:,}".format(pizza.precio).replace(",", ".") }}</span>
       <p class="desc">{{ pizza.descripcion }}</p>
     </div>
   {% endfor %}
             </div>
           </div>
-
-          <div class="panel panel-brasa">
-            <h3 class="pildora">Para acompañar</h3>
-            <div class="lista">
-  {% for pizza in pizzas if pizza.categoria == "acompanar" %}
-    <div class="fila">
-      <span class="nombre">{{ pizza.nombre }}</span>
-      <span class="puntos"></span>
-      <span class="precio">${{ pizza.precio }}</span>
-      <p class="desc">{{ pizza.descripcion }}</p>
-    </div>
-  {% endfor %}
+                <div class="panel panel-brasa">
+          <h3 class="pildora">Para acompañar</h3>
+          <div class="lista">
+            {% for pizza in pizzas if pizza.categoria == "acompanar" %}
+            <div class="fila">
+              <span class="nombre">{{ pizza.nombre }}</span>
+              <span class="puntos"></span>
+              <span class="precio">${{ "{:,}".format(pizza.precio).replace(",", ".") }}</span>
+              <p class="desc">{{ pizza.descripcion }}</p>
             </div>
+            {% endfor %}
           </div>
         </div>
+      </div>
+          <div class="carta-cta">
+        <a class="btn btn-grande" href="{{ url_for('hacer_pedido') }}">Hacé tu pedido</a>
+      </div>
     </div>
   </section>
 
-    <div class="linea-cuadrille"></div>
-
-    <section id="pedido" class="pedido">
-      <h2>Hacé tu pedido</h2>
-      <form class="form-pedido" action="/pedido" method="post">
-
-        <label for="nombre">Nombre</label>
-        <input type="text" id="nombre" name="nombre" required>
-
-        <label for="telefono">Teléfono</label>
-        <input type="tel" id="telefono" name="telefono" required>
-
-        <label for="direccion">Dirección</label>
-        <input type="text" id="direccion" name="direccion" required>
-
-        <label for="pizza">Pizza</label>
-        <select id="pizza" name="pizza" required>
-          <option value="">Elegí tu pizza</option>
-          <optgroup label="Clásicas">
-            {% for pizza in pizzas if pizza.categoria == "clasicas" %}<option value="{{ pizza.nombre }}">{{ pizza.nombre }}</option>{% endfor %}
-          </optgroup>
-          <optgroup label="Especiales">
-            {% for pizza in pizzas if pizza.categoria == "especiales" %}<option value="{{ pizza.nombre }}">{{ pizza.nombre }}</option>{% endfor %}
-          </optgroup>
-          <optgroup label="De la casa">
-            {% for pizza in pizzas if pizza.categoria == "casa" %}<option value="{{ pizza.nombre }}">{{ pizza.nombre }}</option>{% endfor %}
-          </optgroup>
-        </select>
-
-        <label for="tamano">Tamaño</label>
-        <select id="tamano" name="tamano" required>
-          <option value="">Elegí el tamaño</option>
-          <option value="grande">Grande (8 porciones)</option>
-          <option value="chica">Chica (4 porciones)</option>
-          <option value="porcion">Porción</option>
-        </select>
-
-        <button type="submit" class="btn">Pedir</button>
-      </form>
-    </section>
-
   </main>
 
-  <div class="linea-mantel"></div>
   <footer class="pie">
     <div class="pie-columnas">
       <div class="pie-col">
@@ -181,7 +141,6 @@
       </div>
     </div>
     <p class="pie-copy">© 2026 Mamma Mia Pizza · Rosario</p>
-    <img class="pie-mamma" src="../static/img/mamma.png" alt="Mamma" width="1024" height="1024">
   </footer>
 <script>
   // Lista de pizzas propia: reemplaza el desplegable del navegador
