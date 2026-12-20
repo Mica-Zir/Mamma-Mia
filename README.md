@@ -41,10 +41,13 @@ Mamma-Mia/
 ├── requirements.txt          # dependencias de Python
 ├── frontend/
 │   ├── templates/
-│   │   └── index.html        # la página (plantilla Jinja)
+│   │   ├── index.html        # la página de la carta (plantilla Jinja)
+│   │   ├── pedido.html       # formulario del pedido
+│   │   ├── gracias.html      # agradecimiento después del pedido
+│   │   └── 404.html          # página para URLs que no existen
 │   └── static/
 │       ├── styles.css        # estilos
-│       ├── animacion.js      # animación con GSAP
+│       ├── js/hero.js        # animación con GSAP
 │       └── img/              # imágenes (logo, Mamma, horno, pizzas)
 └── pedidos.txt               # se crea solo al recibir pedidos (no se sube a GitHub)
 ```
@@ -55,8 +58,9 @@ Mamma-Mia/
 |------|--------|----------|
 | `/` | GET | Muestra la web, con la carta armada desde los datos del back |
 | `/pizzas` | GET | Devuelve la lista de pizzas en formato JSON |
-| `/pedido` | POST | Recibe el formulario, valida, guarda el pedido y redirige a `/gracias` |
-| `/gracias` | GET | Muestra el agradecimiento con el nombre de quien pidió |
+| `/hacer-pedido` | GET | Muestra el formulario del pedido (y el popup de gracias si acaba de pedir) |
+| `/pedido` | POST | Recibe el formulario, valida, guarda el pedido y redirige a `/hacer-pedido` |
+| `/gracias` | GET | Muestra el agradecimiento con el nombre de quien pidió (`?nombre=...`) |
 
 ## Datos
 

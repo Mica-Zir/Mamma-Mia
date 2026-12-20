@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Shrikhand&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../static/styles.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
 </head>
 <body class="pagina-pedido">
   <header class="barra">
@@ -34,16 +34,16 @@
           <select id="pizza" name="pizza" required>
             <option value="">Elegí de la carta</option>
             <optgroup label="Clásicas">
-              {% for p in pizzas if p.categoria == "clasicas" %}<option value="{{ p.nombre }}">{{ p.nombre }}</option>{% endfor %}
+              {% for p in pizzas if p.categoria == "clasicas" %}<option value="{{ p.nombre }}" data-categoria="{{ p.categoria }}">{{ p.nombre }}</option>{% endfor %}
             </optgroup>
             <optgroup label="Especiales">
-              {% for p in pizzas if p.categoria == "especiales" %}<option value="{{ p.nombre }}">{{ p.nombre }}</option>{% endfor %}
+              {% for p in pizzas if p.categoria == "especiales" %}<option value="{{ p.nombre }}" data-categoria="{{ p.categoria }}">{{ p.nombre }}</option>{% endfor %}
             </optgroup>
             <optgroup label="De la casa">
-              {% for p in pizzas if p.categoria == "casa" %}<option value="{{ p.nombre }}">{{ p.nombre }}</option>{% endfor %}
+              {% for p in pizzas if p.categoria == "casa" %}<option value="{{ p.nombre }}" data-categoria="{{ p.categoria }}">{{ p.nombre }}</option>{% endfor %}
             </optgroup>
             <optgroup label="Para acompañar">
-              {% for p in pizzas if p.categoria == "acompanar" %}<option value="{{ p.nombre }}">{{ p.nombre }}</option>{% endfor %}
+              {% for p in pizzas if p.categoria == "acompanar" %}<option value="{{ p.nombre }}" data-categoria="{{ p.categoria }}">{{ p.nombre }}</option>{% endfor %}
             </optgroup>
           </select></div>
 
@@ -69,5 +69,25 @@
     </div>
     {% endif %}
   </main>
+
+  <script>
+    // Solo las pizzas piden tamaño. Para los productos "para acompañar" el campo se desactiva
+    // (un campo desactivado no se envía, y el servidor guarda "-").
+    const pizzaSel = document.getElementById("pizza");
+    const tamanoSel = document.getElementById("tamano");
+    const campoTamano = tamanoSel.closest(".campo");
+
+    function actualizarTamano() {
+      const categoria = pizzaSel.selectedOptions[0] && pizzaSel.selectedOptions[0].dataset.categoria;
+      const pideTamano = Boolean(categoria) && categoria !== "acompanar";
+      tamanoSel.required = pideTamano;
+      tamanoSel.disabled = !pideTamano;
+      campoTamano.style.opacity = pideTamano ? "1" : ".45";
+      if (!pideTamano) tamanoSel.value = "";
+    }
+
+    pizzaSel.addEventListener("change", actualizarTamano);
+    actualizarTamano();
+  </script>
 </body>
 </html>

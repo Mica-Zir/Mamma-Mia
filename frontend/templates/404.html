@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página no encontrada · Mamma Mia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Shrikhand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body class="pagina-pedido">
+  <header class="barra">
+    <div class="barra-fondo"></div>
+    <a class="logo" href="{{ url_for('inicio') }}">Mamma Mia</a>
+    <nav><a href="{{ url_for('inicio') }}#carta">Menú</a></nav>
+    <a class="btn" href="https://wa.me/5493415550123" target="_blank" rel="noopener">Hablale a Mamma!</a>
+  </header>
+
+  <main>
+    <div class="pedido-tarjeta mensaje">
+      <p class="codigo">404</p>
+      <h1>Esta página no existe</h1>
+      <p class="pedido-intro">Mamma buscó por todos lados y no la encontró.</p>
+      <a class="btn btn-grande" href="{{ url_for('inicio') }}">Volver a la carta</a>
+    </div>
+  </main>
+</body>
+</html>

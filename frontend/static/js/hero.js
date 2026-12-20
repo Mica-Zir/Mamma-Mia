@@ -114,7 +114,7 @@
         start: "top top",
         end: () => "+=" + recorrido(),
         pin: true,                 // clava el hero mientras dura la animación
-        scrub: 0.5,                  // sigue al scroll con 1 segundo de "suavidad"
+        scrub: 0.5,                  // sigue al scroll con medio segundo de "suavidad"
         anticipatePin: 1,
         invalidateOnRefresh: true, // si cambia el tamaño de pantalla, recalcula las medidas
         // RELEVO SEGURO: la animación va un poquito atrás del scroll. Si alguien scrollea rápido y se pasa

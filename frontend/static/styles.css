@@ -25,11 +25,6 @@ h1, h2, .logo {
   --alto-barra: 64px;
   --cuadro: 28px; /* lado de cada cuadro del cuadrillé */
 
-  /* 4 cuadrantes alternados; repetido cada (2 × --cuadro) da cuadros de --cuadro × --cuadro */
-  --cuadrille: conic-gradient(
-    var(--tomate) 25%, var(--harina) 0 50%,
-    var(--tomate) 0 75%, var(--harina) 0
-  );
 }
 @media (max-width: 600px) { :root { --alto-barra: 56px; --cuadro: 18px; } }
 
@@ -136,28 +131,16 @@ body { background: var(--crema); color: var(--carbon); font-family: "Nunito", sa
   padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1rem, 3.5vw, 3rem) clamp(2rem, 4vw, 3.5rem);
 }
 .carta-hoja .carta-grid {
-  width: 100%; margin-inline: auto; gap: 24px;
-  /* paneles anchos: 2 por fila en compu, 1 en tablet y celu */
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr));
+  width: 100%; margin-inline: auto;
 }
-.carta-hoja .panel { padding: 28px clamp(18px, 3vw, 36px) 12px; }
 
-/* los gustos adentro de cada panel: 2 columnas (1 si no entran), balanceadas solas */
-.carta .panel .lista { column-width: 200px; column-count: 2; column-gap: 32px; }
-.carta .panel .fila {
-  break-inside: avoid; margin-bottom: 20px;
-  /* nombre | puntitos | precio, el precio siempre pegado a la derecha; la descripción abajo */
-  display: grid; grid-template-columns: minmax(0, max-content) minmax(16px, 1fr) auto;
-  column-gap: 10px; align-items: baseline;
-}
-.carta .panel .puntos  { min-width: 0; }
+/* una pizza no se corta entre columnas */
+.carta .panel .fila { break-inside: avoid; }
 .carta .panel .precio  { white-space: nowrap; text-align: right; }
-.carta .panel .desc    { grid-column: 1 / -1; margin: 6px 0 0; }
 
 /* tipografía de antes: nombre normal (sin mayúsculas), descripción liviana */
 .carta .panel .nombre { text-transform: none; font-weight: 800; font-size: 1.05rem; letter-spacing: normal; }
 .carta .panel .precio { font-weight: 800; font-size: 1.05rem; }
-.carta .panel .desc   { font-weight: 400; font-size: .9rem; opacity: .85; text-transform: none; }
 /* botón grande al final de la carta: lleva a la página del pedido */
 .carta-cta { text-align: center; margin-top: clamp(1.5rem, 3vw, 2.5rem); }
 .btn-grande { font-size: 1.15rem; padding: 1rem 2.6rem; }   /* celu: una columna */
@@ -185,11 +168,7 @@ body { background: var(--crema); color: var(--carbon); font-family: "Nunito", sa
 }
 .carta .panel-brasa .pildora { background: var(--crema); color: var(--tomate-oscuro); }
 
-/* ---------- 6. LÍNEA DE MANTEL + FOOTER ---------- */
-.linea-mantel {                                        /* cierra con el mismo cuadrillé que la carta */
-  height: calc(var(--cuadro) * 2);
-  background: var(--cuadrille) 0 0 / calc(var(--cuadro) * 2) calc(var(--cuadro) * 2);
-}
+/* ---------- 6. FOOTER ---------- */
 .pie { background: var(--albahaca); color: var(--crema); padding: clamp(2.5rem, 6vw, 4rem) 1.25rem 1.5rem; font-family: "Nunito", sans-serif; }
 .pie-columnas {
   max-width: 1100px; margin: 0 auto;
@@ -263,25 +242,9 @@ body { background: var(--crema); color: var(--carbon); font-family: "Nunito", sa
 }
 
 
-/* ---------- CARTA: 3 columnas y más aire ---------- */
-
-/* La carta un poquito más ancha para que entren 3 columnas */
-
-/* Columnas automáticas: 3 en pantalla grande, 2 o 1 si no entran.
-   Cada columna mide al menos 300px. */
+/* ---------- CARTA: detalles de los paneles ---------- */
 .carta .carta-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 28px;
-}
-
-/* Más espacio adentro de cada panel */
-.carta .panel {
-  padding: 36px 32px;
-}
-
-.carta .pildora {
-  margin-bottom: 28px;
 }
 
 /* Cada fila: nombre ........ precio  y la descripción DEBAJO */
@@ -340,7 +303,6 @@ body { background: var(--crema); color: var(--carbon); font-family: "Nunito", sa
 .form-pedido { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem 1.25rem; max-width: none; margin: 0; }
 .form-pedido .campo { display: grid; gap: .35rem; }
 .form-pedido .campo-ancho { grid-column: 1 / -1; }
-.form-pedido label { font-weight: 800; font-size: .95rem; color: var(--carbon); }
 .form-pedido input, .form-pedido select {
   width: 100%; font: 600 1rem "Nunito", sans-serif; color: var(--carbon);
   background-color: var(--harina); border: 2px solid var(--masa); border-radius: 12px; padding: .75rem 1rem;
@@ -435,3 +397,11 @@ body { background: var(--crema); color: var(--carbon); font-family: "Nunito", sa
 /* ---------- Shrikhand en botones grandes y títulos del formulario ---------- */
 .btn-grande, .form-pedido .btn, .popup-caja .btn { font-family: "Shrikhand", cursive; font-weight: 400; letter-spacing: .01em; }
 .form-pedido label { font-family: "Shrikhand", cursive; font-weight: 400; font-size: 1.05rem; color: var(--tomate-oscuro); }
+
+/* ---------- PÁGINAS DE GRACIAS Y 404 ---------- */
+.mensaje { text-align: center; }
+.mensaje .btn { margin-top: 1rem; }
+.codigo {
+  margin: 0; font-family: "Shrikhand", cursive; font-size: clamp(3rem, 12vw, 5rem);
+  line-height: 1; color: var(--tomate);
+}

@@ -1,8 +1,10 @@
+import os
 from datetime import datetime
-from flask import Flask, jsonify, request, redirect, render_template, url_for
-from markupsafe import escape
+from flask import Flask, jsonify, request, redirect, render_template, session, url_for
 
 app = Flask(__name__, template_folder="frontend/templates", static_folder="frontend/static")
+# La clave firma la cookie de sesión (la usamos para el popup de gracias). En producción, definí SECRET_KEY.
+app.secret_key = os.environ.get("SECRET_KEY", "mamma-mia-dev")
 
 pizzas = [
     # --- CLÁSICAS ---
@@ -43,8 +45,16 @@ pizzas = [
     {"nombre": "Agua mineral", "descripcion": "Botella de 500 ml, con o sin gas", "precio": 2000, "imagen": "agua.png", "categoria": "acompanar"},
 ]
 
+# Las pizzas piden tamaño; los productos "para acompañar" no
+CATEGORIAS_CON_TAMANO = ["clasicas", "especiales", "casa"]
 TAMANOS = ["grande", "chica", "porcion"]
-    
+LARGO_MAX = 100  # largo máximo de nombre, teléfono y dirección
+
+def limpiar(texto):
+    """Saca saltos de línea y '|' (rompen el formato de pedidos.txt) y corta el largo."""
+    texto = texto.replace("\r", " ").replace("\n", " ").replace("|", " ")
+    return " ".join(texto.split())[:LARGO_MAX]
+
 @app.route("/")
 def inicio():
     return render_template("index.html", pizzas=pizzas)
@@ -55,25 +65,30 @@ def ver_pizzas():
 
 @app.route("/pedido", methods=["POST"])
 def pedido():
-    # strip() borra los espacios de los costados
-    nombre = request.form.get("nombre", "").strip()
-    telefono = request.form.get("telefono", "").strip()
-    direccion = request.form.get("direccion", "").strip()
+    # limpiar() saca espacios, saltos de línea y '|', y corta el largo
+    nombre = limpiar(request.form.get("nombre", ""))
+    telefono = limpiar(request.form.get("telefono", ""))
+    direccion = limpiar(request.form.get("direccion", ""))
     pizza = request.form.get("pizza", "").strip()
     tamano = request.form.get("tamano", "").strip()
 
-    # 1) Que no falte ningún dato
-    if not (nombre and telefono and direccion and pizza and tamano):
+    # 1) Que no falte ningún dato (el tamaño se revisa más abajo, según el producto)
+    if not (nombre and telefono and direccion and pizza):
         return "Faltan datos: completá todos los campos del pedido.", 400
 
-    # 2) Que la pizza exista en la carta
-    nombres_validos = [p["nombre"] for p in pizzas]
-    if pizza not in nombres_validos:
+    # 2) Que el producto exista en la carta
+    producto = next((p for p in pizzas if p["nombre"] == pizza), None)
+    if producto is None:
         return "Esa pizza no está en la carta.", 400
 
-    # 3) Que el tamaño sea uno de los válidos
-    if tamano not in TAMANOS:
-        return "Ese tamaño no es válido.", 400
+    # 3) Tamaño: obligatorio solo para pizzas; para lo demás se guarda "-"
+    if producto["categoria"] in CATEGORIAS_CON_TAMANO:
+        if not tamano:
+            return "Falta el tamaño de la pizza.", 400
+        if tamano not in TAMANOS:
+            return "Ese tamaño no es válido.", 400
+    else:
+        tamano = "-"
 
     # 4) Guardar el pedido en un archivo (una línea por pedido)
     fecha = datetime.now().strftime("%Y-%m-%d %H:%M")
@@ -82,15 +97,21 @@ def pedido():
         archivo.write(linea)
 
     print("PEDIDO NUEVO:", linea)
-    return redirect(url_for("hacer_pedido", gracias=nombre))
+    # Guardamos el nombre en la sesión: el popup aparece una sola vez y nadie puede forzarlo por la URL
+    session["gracias"] = nombre
+    return redirect(url_for("hacer_pedido"))
 
 @app.route("/gracias")
 def gracias():
-    nombre = request.args.get("nombre", "")
-    # escape() evita que alguien meta código raro en el nombre
-    return f"¡Gracias por tu pedido, {escape(nombre)}!"
+    # Jinja escapa las variables, así que el nombre no puede meter código
+    return render_template("gracias.html", nombre=request.args.get("nombre", ""))
 
 
 @app.route("/hacer-pedido")
 def hacer_pedido():
-    return render_template("pedido.html", pizzas=pizzas, gracias=request.args.get("gracias"))
+    gracias = session.pop("gracias", None)
+    return render_template("pedido.html", pizzas=pizzas, gracias=gracias)
+
+@app.errorhandler(404)
+def no_encontrada(error):
+    return render_template("404.html"), 404
