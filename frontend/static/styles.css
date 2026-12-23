@@ -249,10 +249,11 @@ body { background: var(--crema); color: var(--carbon); font-family: "Nunito", sa
 
 /* Cada fila: nombre ........ precio  y la descripción DEBAJO */
 .carta .lista .fila {
-  display: flex;
-  flex-wrap: wrap;           /* deja que la descripción baje a otra línea */
+  display: grid;
+  /* 3 partes: nombre | puntitos | precio. El precio queda siempre a la derecha, aunque el nombre sea largo */
+  grid-template-columns: minmax(0, max-content) minmax(16px, 1fr) auto;
   align-items: baseline;
-  gap: 0 10px;
+  column-gap: 10px;
   margin-bottom: 26px;       /* espacio entre una pizza y la siguiente */
 }
 
@@ -266,7 +267,7 @@ body { background: var(--crema); color: var(--carbon); font-family: "Nunito", sa
 
 /* La descripción ocupa toda la línea de abajo y es más suave */
 .carta .lista .desc {
-  flex-basis: 100%;
+  grid-column: 1 / -1;       /* de punta a punta, debajo del nombre y el precio */
   margin: 6px 0 0;
   font-size: 0.85rem;
   font-weight: 600;
