@@ -20,17 +20,11 @@
   <main>
     <div class="pedido-tarjeta">
       <h1>Hacé tu pedido</h1>
-      <p class="pedido-intro">Completá tus datos y Mamma se pone a cocinar.</p>
+      <p class="pedido-intro">Elegí lo que quieras, mirá tu pedido y cuando esté listo dejanos tus datos.</p>
 
-      <form class="form-pedido" action="/pedido" method="post">
-        <div class="campo"><label for="nombre">Nombre</label>
-          <input type="text" id="nombre" name="nombre" required></div>
-        <div class="campo"><label for="telefono">Teléfono</label>
-          <input type="tel" id="telefono" name="telefono" required></div>
-        <div class="campo campo-ancho"><label for="direccion">Dirección</label>
-          <input type="text" id="direccion" name="direccion" required></div>
-
-        <div class="campo"><label for="pizza">Pizza o producto</label>
+      <h2 class="paso">1. Armá tu pedido</h2>
+      <form class="form-pedido" action="{{ url_for('agregar') }}" method="post">
+        <div class="campo campo-ancho"><label for="pizza">Pizza o producto</label>
           <select id="pizza" name="pizza" required>
             <option value="">Elegí de la carta</option>
             <optgroup label="Clásicas">
@@ -55,8 +49,37 @@
             <option value="porcion">Porción</option>
           </select></div>
 
-        <button type="submit" class="btn btn-grande campo-ancho">Pedir</button>
+        <div class="campo"><label for="cantidad">Cantidad</label>
+          <input type="number" id="cantidad" name="cantidad" value="1" min="1" max="20" required></div>
+
+        <button type="submit" class="btn btn-grande campo-ancho">Agregar al pedido</button>
       </form>
+
+      {% if carrito %}
+      <h2 class="paso">Tu pedido</h2>
+      <ul class="carrito">
+        {% for r in carrito %}
+        <li class="carrito-fila">
+          <span class="carrito-nombre">{{ r.cantidad }} × {{ r.pizza }}{% if r.tamano != "-" %} ({{ r.tamano }}){% endif %}</span>
+          <span class="carrito-precio">${{ r.subtotal|pesos }}</span>
+          <form action="{{ url_for('quitar', n=r.n) }}" method="post"><button type="submit" class="btn-quitar">Quitar</button></form>
+        </li>
+        {% endfor %}
+      </ul>
+      <p class="carrito-total">Total: ${{ total|pesos }}</p>
+
+      <h2 class="paso">2. Tus datos</h2>
+      <form class="form-pedido" action="{{ url_for('pedido') }}" method="post">
+        <div class="campo"><label for="nombre">Nombre</label>
+          <input type="text" id="nombre" name="nombre" required></div>
+        <div class="campo"><label for="telefono">Teléfono</label>
+          <input type="tel" id="telefono" name="telefono" required></div>
+        <div class="campo campo-ancho"><label for="direccion">Dirección</label>
+          <input type="text" id="direccion" name="direccion" required></div>
+
+        <button type="submit" class="btn btn-grande campo-ancho">Confirmar pedido</button>
+      </form>
+      {% endif %}
     </div>
 
     {% if gracias %}

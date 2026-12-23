@@ -55,6 +55,29 @@ def limpiar(texto):
     texto = texto.replace("\r", " ").replace("\n", " ").replace("|", " ")
     return " ".join(texto.split())[:LARGO_MAX]
 
+MAX_CANTIDAD = 20   # máximo de unidades por producto
+MAX_RENGLONES = 15  # máximo de renglones distintos en un pedido
+
+@app.template_filter("pesos")
+def pesos(numero):
+    """18000 -> 18.000 (se usa en los templates: {{ total|pesos }})"""
+    return "{:,}".format(numero).replace(",", ".")
+
+def armar_carrito():
+    """Convierte lo guardado en la sesión en renglones con su subtotal (ignora lo que no sea válido)."""
+    renglones = []
+    for n, item in enumerate(session.get("carrito", [])):
+        producto = next((p for p in pizzas if p["nombre"] == item.get("pizza")), None)
+        if producto is None:
+            continue
+        renglones.append({
+            "n": n,
+            "pizza": producto["nombre"],
+            "tamano": item.get("tamano", "-"),
+            "cantidad": item.get("cantidad", 1),
+            "subtotal": producto["precio"] * item.get("cantidad", 1),
+        })
+    return renglones
 @app.route("/")
 def inicio():
     return render_template("index.html", pizzas=pizzas)
@@ -63,25 +86,24 @@ def inicio():
 def ver_pizzas():
     return jsonify(pizzas)
 
-@app.route("/pedido", methods=["POST"])
-def pedido():
-    # limpiar() saca espacios, saltos de línea y '|', y corta el largo
-    nombre = limpiar(request.form.get("nombre", ""))
-    telefono = limpiar(request.form.get("telefono", ""))
-    direccion = limpiar(request.form.get("direccion", ""))
+@app.route("/agregar", methods=["POST"])
+def agregar():
+    """Suma un producto al pedido (que queda guardado en la sesión) y vuelve a la página."""
     pizza = request.form.get("pizza", "").strip()
     tamano = request.form.get("tamano", "").strip()
+    try:
+        cantidad = int(request.form.get("cantidad", "1"))
+    except ValueError:
+        return "La cantidad no es válida.", 400
+    if not 1 <= cantidad <= MAX_CANTIDAD:
+        return f"La cantidad tiene que ser entre 1 y {MAX_CANTIDAD}.", 400
 
-    # 1) Que no falte ningún dato (el tamaño se revisa más abajo, según el producto)
-    if not (nombre and telefono and direccion and pizza):
-        return "Faltan datos: completá todos los campos del pedido.", 400
-
-    # 2) Que el producto exista en la carta
+    # 1) Que el producto exista en la carta
     producto = next((p for p in pizzas if p["nombre"] == pizza), None)
     if producto is None:
         return "Esa pizza no está en la carta.", 400
 
-    # 3) Tamaño: obligatorio solo para pizzas; para lo demás se guarda "-"
+    # 2) Tamaño: obligatorio solo para pizzas; para lo demás se guarda "-"
     if producto["categoria"] in CATEGORIAS_CON_TAMANO:
         if not tamano:
             return "Falta el tamaño de la pizza.", 400
@@ -90,6 +112,17 @@ def pedido():
     else:
         tamano = "-"
 
+    # 3) Si ya estaba (mismo producto y tamaño) se suma la cantidad; si no, es un renglón nuevo
+    carrito = session.get("carrito", [])
+    for item in carrito:
+        if item["pizza"] == pizza and item["tamano"] == tamano:
+            item["cantidad"] = min(item["cantidad"] + cantidad, MAX_CANTIDAD)
+            break
+    else:
+        if len(carrito) >= MAX_RENGLONES:
+            return "El pedido tiene demasiados productos distintos.", 400
+        carrito.append({"pizza": pizza, "tamano": tamano, "cantidad": cantidad})
+    session["carrito"] = carrito
     # 4) Guardar el pedido en un archivo (una línea por pedido)
     fecha = datetime.now().strftime("%Y-%m-%d %H:%M")
     linea = f"{fecha} | {nombre} | {telefono} | {direccion} | {pizza} | {tamano}\n"
@@ -99,18 +132,50 @@ def pedido():
     print("PEDIDO NUEVO:", linea)
     # Guardamos el nombre en la sesión: el popup aparece una sola vez y nadie puede forzarlo por la URL
     session["gracias"] = nombre
+    origin/main
     return redirect(url_for("hacer_pedido"))
 
-@app.route("/gracias")
-def gracias():
-    # Jinja escapa las variables, así que el nombre no puede meter código
-    return render_template("gracias.html", nombre=request.args.get("nombre", ""))
+@app.route("/quitar/<int:n>", methods=["POST"])
+def quitar(n):
+    carrito = session.get("carrito", [])
+    if 0 <= n < len(carrito):
+        carrito.pop(n)
+        session["carrito"] = carrito
+    return redirect(url_for("hacer_pedido"))
+
+@app.route("/pedido", methods=["POST"])
+def pedido():
+    # limpiar() saca espacios, saltos de línea y '|', y corta el largo
+    nombre = limpiar(request.form.get("nombre", ""))
+    telefono = limpiar(request.form.get("telefono", ""))
+    direccion = limpiar(request.form.get("direccion", ""))
+
+    carrito = armar_carrito()
+    if not carrito:
+        return "Tu pedido está vacío: agregá al menos un producto.", 400
+    if not (nombre and telefono and direccion):
+        return "Faltan datos: completá todos los campos del pedido.", 400
+
+    # Guardar el pedido en un archivo (una línea por producto, todas con la misma fecha y datos)
+    fecha = datetime.now().strftime("%Y-%m-%d %H:%M")
+    with open(os.path.join(app.root_path, "pedidos.txt"), "a", encoding="utf-8") as archivo:
+        for r in carrito:
+            linea = f"{fecha} | {nombre} | {telefono} | {direccion} | {r['pizza']} | {r['tamano']} | {r['cantidad']}\n"
+            archivo.write(linea)
+            print("PEDIDO NUEVO:", linea)
+
+    # Vaciamos el pedido y guardamos el nombre en la sesión: el popup aparece una sola vez
+    session.pop("carrito", None)
+    session["gracias"] = nombre
+    return redirect(url_for("hacer_pedido"))
 
 
 @app.route("/hacer-pedido")
 def hacer_pedido():
     gracias = session.pop("gracias", None)
-    return render_template("pedido.html", pizzas=pizzas, gracias=gracias)
+    carrito = armar_carrito()
+    total = sum(r["subtotal"] for r in carrito)
+    return render_template("pedido.html", pizzas=pizzas, gracias=gracias, carrito=carrito, total=total)
 
 @app.errorhandler(404)
 def no_encontrada(error):
