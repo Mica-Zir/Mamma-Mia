@@ -93,7 +93,7 @@ def pedido():
     # 4) Guardar el pedido en un archivo (una línea por pedido)
     fecha = datetime.now().strftime("%Y-%m-%d %H:%M")
     linea = f"{fecha} | {nombre} | {telefono} | {direccion} | {pizza} | {tamano}\n"
-    with open("pedidos.txt", "a", encoding="utf-8") as archivo:
+    with open(os.path.join(app.root_path, "pedidos.txt"), "a", encoding="utf-8") as archivo:
         archivo.write(linea)
 
     print("PEDIDO NUEVO:", linea)
