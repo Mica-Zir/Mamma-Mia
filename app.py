@@ -123,16 +123,6 @@ def agregar():
             return "El pedido tiene demasiados productos distintos.", 400
         carrito.append({"pizza": pizza, "tamano": tamano, "cantidad": cantidad})
     session["carrito"] = carrito
-    # 4) Guardar el pedido en un archivo (una línea por pedido)
-    fecha = datetime.now().strftime("%Y-%m-%d %H:%M")
-    linea = f"{fecha} | {nombre} | {telefono} | {direccion} | {pizza} | {tamano}\n"
-    with open(os.path.join(app.root_path, "pedidos.txt"), "a", encoding="utf-8") as archivo:
-        archivo.write(linea)
-
-    print("PEDIDO NUEVO:", linea)
-    # Guardamos el nombre en la sesión: el popup aparece una sola vez y nadie puede forzarlo por la URL
-    session["gracias"] = nombre
-    origin/main
     return redirect(url_for("hacer_pedido"))
 
 @app.route("/quitar/<int:n>", methods=["POST"])
