@@ -58,6 +58,19 @@ def limpiar(texto):
 MAX_CANTIDAD = 20   # máximo de unidades por producto
 MAX_RENGLONES = 15  # máximo de renglones distintos en un pedido
 
+def nombre_valido(nombre):
+    """Solo letras (con tildes y ñ), espacios, apóstrofe, punto y guion. Mínimo 2 letras."""
+    return sum(c.isalpha() for c in nombre) >= 2 and all(c.isalpha() or c in " '.-" for c in nombre)
+
+def telefono_valido(telefono):
+    """Solo números (se permiten espacios, +, guion y paréntesis). Entre 6 y 15 números."""
+    digitos = [c for c in telefono if c in "0123456789"]
+    return 6 <= len(digitos) <= 15 and all(c in "0123456789 +-()" for c in telefono)
+
+def direccion_valida(direccion):
+    """Tiene que tener al menos una letra (la calle); los números solos no alcanzan."""
+    return any(c.isalpha() for c in direccion) and all(c.isalnum() or c in " .,#-/°º'" for c in direccion)
+
 @app.template_filter("pesos")
 def pesos(numero):
     """18000 -> 18.000 (se usa en los templates: {{ total|pesos }})"""
@@ -145,6 +158,12 @@ def pedido():
         return "Tu pedido está vacío: agregá al menos un producto.", 400
     if not (nombre and telefono and direccion):
         return "Faltan datos: completá todos los campos del pedido.", 400
+    if not nombre_valido(nombre):
+        return "El nombre solo puede tener letras.", 400
+    if not telefono_valido(telefono):
+        return "El teléfono solo puede tener números (entre 6 y 15).", 400
+    if not direccion_valida(direccion):
+        return "La dirección tiene que incluir la calle (no alcanza con números).", 400
 
     # Guardar el pedido en un archivo (una línea por producto, todas con la misma fecha y datos)
     fecha = datetime.now().strftime("%Y-%m-%d %H:%M")

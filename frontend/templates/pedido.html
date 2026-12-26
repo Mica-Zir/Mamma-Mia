@@ -71,11 +71,11 @@
       <h2 class="paso">2. Tus datos</h2>
       <form class="form-pedido" action="{{ url_for('pedido') }}" method="post">
         <div class="campo"><label for="nombre">Nombre</label>
-          <input type="text" id="nombre" name="nombre" required></div>
+          <input type="text" id="nombre" name="nombre" required maxlength="100" pattern="[A-Za-zÁÉÍÓÚÜÑáéíóúüñ' .\-]{2,}" title="Solo letras, sin números"></div>
         <div class="campo"><label for="telefono">Teléfono</label>
-          <input type="tel" id="telefono" name="telefono" required></div>
+          <input type="tel" id="telefono" name="telefono" required maxlength="30" inputmode="tel" pattern="[0-9 +\(\)\-]{6,30}" title="Solo números (podés usar espacios, + y guiones)"></div>
         <div class="campo campo-ancho"><label for="direccion">Dirección</label>
-          <input type="text" id="direccion" name="direccion" required></div>
+          <input type="text" id="direccion" name="direccion" required maxlength="100" pattern=".*[A-Za-zÁÉÍÓÚÜÑáéíóúüñ].*" title="Escribí la calle y el número, por ejemplo: San Martín 1234"></div>
 
         <button type="submit" class="btn btn-grande campo-ancho">Confirmar pedido</button>
       </form>
